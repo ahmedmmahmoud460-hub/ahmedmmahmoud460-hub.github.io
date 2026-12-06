@@ -113,7 +113,7 @@ export const AtelierHomePage: React.FC<AtelierHomePageProps> = ({ onZoomPlate })
       ar: 'تحليل اللاعبين',
       en: 'PLAYER ANALYSIS',
       bg: '/media/coach/real-madrid-leipzig/images/image4.jpeg',
-      count: { ar: '5 لاعبين من كل مباراة · مساحة xG', en: '5 Players / Match · xG Ready' },
+      count: { ar: '10 تقارير فردية PDF · 5 لاعبين/مباراة', en: '10 Player Report PDFs · 5 / Match' },
       desc: {
         ar: 'معرض فردي لاختيار خمسة لاعبين من كل مباراة مع بياناتهم الموثقة ومؤشر xG المخصص لكل لاعب.',
         en: 'Collector-style individual player showcase featuring 5 selected players per match with verified metrics & xG slots.',
@@ -680,12 +680,19 @@ export const AtelierHomePage: React.FC<AtelierHomePageProps> = ({ onZoomPlate })
                     {t(player.matchLabel)}
                   </div>
 
-                  {/* Dedicated xG Value Slot (Strictly Authentic — No Invented Numbers) */}
-                  <div className="xg-slot-pill">
-                    <span style={{ color: '#F05A3E', fontWeight: 700 }}>xG</span>
-                    <span style={{ color: '#F6F1E9' }}>
-                      {player.xgValue ?? (lang === 'ar' ? 'بانتظار الإدراج' : 'Awaiting xG')}
-                    </span>
+                  {/* Verified Individual Report Highlight Pill */}
+                  <div
+                    className="xg-slot-pill"
+                    style={{
+                      borderStyle: 'solid',
+                      borderColor: `${player.accent}66`,
+                      background: `${player.accent}18`,
+                    }}
+                  >
+                    <span style={{ color: player.accent, fontWeight: 700 }}>PROG PASS · PASSES</span>
+                    <strong style={{ color: '#F6F1E9' }}>
+                      {player.progPass} · {player.passesPct.split(' ')[0]}
+                    </strong>
                   </div>
 
                   <div style={{ marginTop: 14 }}>
@@ -700,24 +707,47 @@ export const AtelierHomePage: React.FC<AtelierHomePageProps> = ({ onZoomPlate })
                   </div>
                 </div>
 
-                <Link
-                  to={`/player-analysis/${player.slug}`}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    padding: '10px 14px',
-                    borderRadius: 12,
-                    background: 'rgba(255,255,255,0.06)',
-                    border: '1px solid rgba(255,255,255,0.12)',
-                    fontSize: '0.8rem',
-                    fontWeight: 700,
-                    color: '#F6F1E9',
-                  }}
-                >
-                  <span>{lang === 'ar' ? 'بطاقة اللاعب الكاملة' : 'Full Player Card'}</span>
-                  <ArrowIcon size={15} />
-                </Link>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  <Link
+                    to={`/player-analysis/${player.slug}`}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '10px 14px',
+                      borderRadius: 12,
+                      background: 'rgba(255,255,255,0.08)',
+                      border: '1px solid rgba(255,255,255,0.16)',
+                      fontSize: '0.8rem',
+                      fontWeight: 700,
+                      color: '#F6F1E9',
+                    }}
+                  >
+                    <span>{lang === 'ar' ? 'التقرير الفردي والخرائط' : 'Full Player Report'}</span>
+                    <ArrowIcon size={15} />
+                  </Link>
+                  <a
+                    href={player.reportPdf}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mono"
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: 6,
+                      padding: '7px 12px',
+                      borderRadius: 10,
+                      border: `1px solid ${player.accent}44`,
+                      color: player.accent,
+                      fontSize: '0.72rem',
+                      fontWeight: 600,
+                    }}
+                  >
+                    <Download size={12} />
+                    <span>{lang === 'ar' ? 'تقرير اللاعب PDF' : 'Player PDF'}</span>
+                  </a>
+                </div>
               </article>
             ))}
           </div>
@@ -727,25 +757,25 @@ export const AtelierHomePage: React.FC<AtelierHomePageProps> = ({ onZoomPlate })
               marginTop: 22,
               padding: '14px 18px',
               borderRadius: 14,
-              border: '1px dashed rgba(223, 178, 86, 0.35)',
-              background: 'rgba(223, 178, 86, 0.06)',
+              border: '1px solid rgba(223, 178, 86, 0.35)',
+              background: 'rgba(223, 178, 86, 0.07)',
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
               flexWrap: 'wrap',
               gap: 10,
               fontSize: '0.84rem',
-              color: 'var(--w4-muted)',
+              color: '#E5DFD3',
             }}
           >
             <span>
               {lang === 'ar'
-                ? 'جميع أرقام اللاعبين أعلاه مستخلصة بدقة من ملفات iQStats وبرنامج صاحب الدفتر؛ وقيم xG مجهزة للإدراج المباشر فور تزويدها.'
-                : 'All player stats above are verified directly from iQStats & Sahib Aldaftar PDFs; xG slots are ready for direct entry without fabricated values.'}
+                ? 'تم دمج التقارير الفردية الكاملة (خريطة اللمسات + خريطة التمرير + خريطة الضغط + الـ PDF الأصلي) لجميع اللاعبين العشرة من برنامج صاحب الدفتر.'
+                : 'Complete Sahib Aldaftar Individual Player Reports (Touch Grid, Pass Map, Pressure Heatmap & Original PDF) are live for all 10 featured players.'}
             </span>
             <span className="mono" style={{ color: '#DFB256', fontSize: '0.72rem' }}>
               <Film size={12} style={{ display: 'inline', marginInlineEnd: 6 }} />
-              5 PLAYERS / MATCH ARCHIVE
+              10 INDIVIDUAL REPORTS LIVE
             </span>
           </div>
         </div>

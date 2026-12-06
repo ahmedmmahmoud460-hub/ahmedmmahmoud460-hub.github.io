@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, ExternalLink, Maximize2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Download, ExternalLink, Maximize2 } from 'lucide-react';
 import { PLAYER_ANALYSES } from '../data/realPortfolioData';
 import { useLanguage } from '../context/LanguageContext';
 import { ShareLinkButton } from '../components/ShareLinkButton';
@@ -48,7 +48,18 @@ export const PlayerAnalysisDetailPage: React.FC<Props> = ({ onZoomPlate }) => {
             <BackIcon size={15} />
             <span>{lang === 'ar' ? 'معرض تحليل اللاعبين' : 'Player Analysis Gallery'}</span>
           </Link>
-          <ShareLinkButton path={`/player-analysis/${player.slug}`} />
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            <a
+              href={player.reportPdf}
+              download
+              className="share-btn"
+              style={{ background: player.accent, borderColor: player.accent, color: '#0B0812', fontWeight: 800 }}
+            >
+              <Download size={14} />
+              <span>{lang === 'ar' ? 'تحميل تقرير اللاعب PDF' : 'Download Player PDF'}</span>
+            </a>
+            <ShareLinkButton path={`/player-analysis/${player.slug}`} />
+          </div>
         </div>
 
         {/* Monumental Player Spotlight Card */}
@@ -91,17 +102,6 @@ export const PlayerAnalysisDetailPage: React.FC<Props> = ({ onZoomPlate }) => {
               {t(player.competition)} · {t(player.sourceEngine)}
             </div>
 
-            {/* Dedicated xG Value Box */}
-            <div
-              className="xg-slot-pill"
-              style={{ maxWidth: 380, padding: '14px 18px', fontSize: '0.9rem', marginBottom: 26 }}
-            >
-              <span style={{ color: '#F05A3E', fontWeight: 800 }}>xG VALUE</span>
-              <strong style={{ color: '#F6F1E9' }}>
-                {player.xgValue ?? (lang === 'ar' ? 'بانتظار إدراج قيمة xG من المحلل' : 'Awaiting Analyst xG Input')}
-              </strong>
-            </div>
-
             {/* Verified Player Metrics Grid */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(185px, 1fr))', gap: 14 }}>
               {player.metrics.map((m) => (
@@ -114,7 +114,7 @@ export const PlayerAnalysisDetailPage: React.FC<Props> = ({ onZoomPlate }) => {
                     border: '1px solid rgba(246,241,233,0.12)',
                   }}
                 >
-                  <div className="mono" style={{ fontSize: '1.3rem', fontWeight: 700, color: player.accent }}>
+                  <div className="mono" style={{ fontSize: '1.25rem', fontWeight: 700, color: player.accent }}>
                     {m.value}
                   </div>
                   <div style={{ fontSize: '0.82rem', color: 'var(--w4-muted)', marginTop: 4 }}>{t(m.label)}</div>
@@ -136,34 +136,72 @@ export const PlayerAnalysisDetailPage: React.FC<Props> = ({ onZoomPlate }) => {
           </div>
         </section>
 
-        {/* Supporting Visual Plate */}
-        {player.visualPlate && (
-          <section style={{ marginBottom: 36 }}>
+        {/* Full Authentic Individual Player Report Sheet (Touch Grid + Pass Map + Pressure Heatmap) */}
+        <section style={{ marginBottom: 38 }}>
+          <div
+            style={{
+              padding: 'clamp(16px, 2.5vw, 24px)',
+              borderRadius: 22,
+              border: `1px solid ${player.accent}55`,
+              background: '#0D0B14',
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 14 }}>
+              <div>
+                <div className="mono" style={{ fontSize: '0.72rem', color: player.accent }}>
+                  SAHIB ALDAFTAR · INDIVIDUAL PLAYER REPORT
+                </div>
+                <strong style={{ fontSize: '1.1rem' }}>
+                  {lang === 'ar'
+                    ? `خريطة اللمسات والتمرير والضغط — ${player.nameAr}`
+                    : `Touch Distribution, Pass Map & Pressure Heatmap — ${player.nameEn}`}
+                </strong>
+              </div>
+              <button
+                type="button"
+                className="share-btn"
+                onClick={() =>
+                  onZoomPlate({
+                    src: player.reportImage,
+                    caption: `${player.nameAr} — ${t(player.matchLabel)} (Individual Player Report)`,
+                  })
+                }
+              >
+                <Maximize2 size={14} />
+                <span>{lang === 'ar' ? 'تكبير التقرير كاملًا' : 'Zoom Full Sheet'}</span>
+              </button>
+            </div>
+
             <button
               type="button"
-              onClick={() => onZoomPlate({ src: player.visualPlate!, caption: `${player.nameAr} — ${t(player.matchLabel)}` })}
+              onClick={() =>
+                onZoomPlate({
+                  src: player.reportImage,
+                  caption: `${player.nameAr} — ${t(player.matchLabel)} (Individual Player Report)`,
+                })
+              }
               style={{
                 width: '100%',
-                padding: 16,
-                borderRadius: 20,
-                border: '1px solid var(--w4-line)',
-                background: '#1B1527',
-                color: '#F6F1E9',
-                textAlign: 'start',
+                padding: 0,
+                border: 0,
+                background: 'transparent',
+                cursor: 'zoom-in',
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-                <strong>{lang === 'ar' ? 'الخريطة الداعمة من تقرير المباراة' : 'Supporting Match Data Plate'}</strong>
-                <Maximize2 size={15} color={player.accent} />
-              </div>
               <img
-                src={player.visualPlate}
-                alt={player.nameAr}
-                style={{ width: '100%', maxHeight: 420, objectFit: 'contain', borderRadius: 12, background: '#09070E' }}
+                src={player.reportImage}
+                alt={`${player.nameAr} Individual Player Report`}
+                style={{
+                  width: '100%',
+                  maxWidth: 820,
+                  margin: '0 auto',
+                  borderRadius: 14,
+                  border: '1px solid rgba(255,255,255,0.1)',
+                }}
               />
             </button>
-          </section>
-        )}
+          </div>
+        </section>
 
         {/* Other 4 Selected Players from the Same Match */}
         <h2 className="display-title" style={{ fontSize: '1.5rem', marginBottom: 16 }}>
@@ -186,7 +224,7 @@ export const PlayerAnalysisDetailPage: React.FC<Props> = ({ onZoomPlate }) => {
                 </div>
               </div>
               <div className="mono" style={{ fontSize: '0.76rem', color: 'var(--w4-muted)' }}>
-                {p.metrics[0]?.value}
+                {p.passesPct} · Prog {p.progPass}
               </div>
             </Link>
           ))}
