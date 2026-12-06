@@ -14,10 +14,18 @@ export const FourWorldNav: React.FC = () => {
     setOpen(false);
   }, [location.pathname, location.hash]);
 
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [open]);
+
   const worlds = [
     {
       num: '01',
       cls: 'w1',
+      accent: '#1E7A56',
       to: '/#coach-reports',
       routePrefix: '/coach-reports',
       ar: 'تقارير المدرب',
@@ -26,6 +34,7 @@ export const FourWorldNav: React.FC = () => {
     {
       num: '02',
       cls: 'w2',
+      accent: '#D7FF3F',
       to: '/#tactical-analysis',
       routePrefix: '/tactical-analysis',
       ar: 'التحليلات التكتيكية',
@@ -34,6 +43,7 @@ export const FourWorldNav: React.FC = () => {
     {
       num: '03',
       cls: 'w3',
+      accent: '#00E5A0',
       to: '/#data-reports',
       routePrefix: '/data-reports',
       ar: 'تقارير البيانات',
@@ -42,6 +52,7 @@ export const FourWorldNav: React.FC = () => {
     {
       num: '04',
       cls: 'w4',
+      accent: '#F05A3E',
       to: '/#player-analysis',
       routePrefix: '/player-analysis',
       ar: 'تحليل اللاعبين',
@@ -117,15 +128,16 @@ export const FourWorldNav: React.FC = () => {
               key={w.num}
               href={w.to}
               className="mobile-sheet-item"
+              style={{ borderInlineStart: `4px solid ${w.accent}`, background: 'rgba(255,255,255,0.04)' }}
               onClick={(e) => handleWorldClick(e, w.to)}
             >
               <span>
-                <span className="mono" style={{ opacity: 0.6, marginInlineEnd: 10 }}>
+                <span className="mono" style={{ color: w.accent, marginInlineEnd: 10 }}>
                   {w.num}
                 </span>
                 {lang === 'ar' ? w.ar : w.en}
               </span>
-              <ArrowUpLeft size={18} />
+              <ArrowUpLeft size={18} color={w.accent} />
             </a>
           ))}
         </div>

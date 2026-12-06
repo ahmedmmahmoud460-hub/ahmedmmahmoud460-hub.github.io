@@ -57,10 +57,7 @@ export const TacticalAnalysisDetailPage: React.FC = () => {
 
         {/* Dedicated Full Screening Stage (16:9 or 9:16 Portrait Reel) */}
         <div className="screening-stage" style={{ marginBottom: 38 }}>
-          <div
-            className={`screening-viewport${item.aspect === 'vertical' ? ' is-vertical' : ''}`}
-            style={item.aspect === 'vertical' ? { aspectRatio: 'auto', height: 'min(78vh, 720px)' } : undefined}
-          >
+          <div className={`screening-viewport${item.aspect === 'vertical' ? ' is-vertical' : ''}`}>
             <video
               key={item.videoSrc}
               src={item.videoSrc}
@@ -76,7 +73,7 @@ export const TacticalAnalysisDetailPage: React.FC = () => {
         <h2 className="display-title" style={{ fontSize: '1.5rem', marginBottom: 16 }}>
           {lang === 'ar' ? 'تحليلات تكتيكية أخرى بصوت صاحب الدفتر' : 'More Voiced Tactical Analyses'}
         </h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: 14 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(250px, 100%), 1fr))', gap: 14 }}>
           {TACTICAL_ANALYSES.filter((v) => v.slug !== item.slug).map((other) => (
             <Link
               key={other.slug}

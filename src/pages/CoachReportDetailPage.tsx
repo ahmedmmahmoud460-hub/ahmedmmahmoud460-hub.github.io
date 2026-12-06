@@ -127,7 +127,7 @@ export const CoachReportDetailPage: React.FC<Props> = ({ onZoomPlate }) => {
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12, marginTop: 22 }}>
+          <div className="detail-metrics-grid" style={{ marginTop: 22 }}>
             {report.headlineStats.map((s) => (
               <div
                 key={s.label.en}
@@ -148,7 +148,7 @@ export const CoachReportDetailPage: React.FC<Props> = ({ onZoomPlate }) => {
         </header>
 
         {/* Phase Selector Ribbon */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 18 }} role="tablist" aria-label="مراحل المباراة">
+        <div className="coach-phase-ribbon" role="tablist" aria-label="مراحل المباراة">
           {report.phases.map((ph, idx) => {
             const active = idx === phaseIdx;
             return (
@@ -178,16 +178,7 @@ export const CoachReportDetailPage: React.FC<Props> = ({ onZoomPlate }) => {
         </div>
 
         {/* Phase Cinema Video + Synchronized Coach Notes */}
-        <section
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'minmax(0, 1.3fr) minmax(0, 0.7fr)',
-            gap: 22,
-            alignItems: 'start',
-            marginBottom: 34,
-          }}
-          className="screening-deck"
-        >
+        <section className="coach-phase-layout">
           <div style={{ borderRadius: 20, overflow: 'hidden', background: '#07140F', border: '1.5px solid #0B221A', boxShadow: '0 22px 54px rgba(11,34,26,0.18)' }}>
             <div style={{ aspectRatio: '16 / 9', background: '#000' }}>
               <video
@@ -319,7 +310,7 @@ export const CoachReportDetailPage: React.FC<Props> = ({ onZoomPlate }) => {
         </section>
 
         {/* Key Takeaways & Coaching Discussion Points */}
-        <section style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 20, marginBottom: 36 }}>
+        <section className="coach-summary-grid">
           <div style={{ background: '#FBF8F2', border: '1.5px solid rgba(11,34,26,0.15)', borderRadius: 20, padding: 24 }}>
             <h3 className="display-title" style={{ fontSize: '1.45rem', marginBottom: 14, color: '#0B221A' }}>
               {lang === 'ar' ? 'الخلاصة التكتيكية الموثقة' : 'Verified Key Takeaways'}
@@ -353,7 +344,7 @@ export const CoachReportDetailPage: React.FC<Props> = ({ onZoomPlate }) => {
             <h3 className="display-title" style={{ fontSize: '1.55rem', marginBottom: 16, color: '#0B221A' }}>
               {lang === 'ar' ? 'الخرائط والشبكات الداعمة من التقرير' : 'Supporting Data Maps from Report'}
             </h3>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 14 }}>
+            <div className="coach-gallery-grid">
               {report.galleryImages.map((g) => (
                 <button
                   key={g.src}

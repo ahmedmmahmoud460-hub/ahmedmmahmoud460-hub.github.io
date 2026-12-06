@@ -184,10 +184,10 @@ export const AtelierHomePage: React.FC<AtelierHomePageProps> = ({ onZoomPlate })
               <img src={w.bg} alt={w.ar} className="wing-bg-img" />
               <div className="wing-scrim" />
 
-              <div className="wing-content" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div className="wing-content" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
                 <span className="wing-index">{w.num}</span>
                 <span
-                  className="mono"
+                  className="mono wing-badge-count"
                   style={{
                     fontSize: '0.68rem',
                     padding: '5px 11px',
@@ -563,7 +563,10 @@ export const AtelierHomePage: React.FC<AtelierHomePageProps> = ({ onZoomPlate })
 
             {/* Player Telemetry Table + Authentic Spatial Plates */}
             <div className="data-table-split">
-              <div style={{ overflowX: 'auto', borderRadius: 14, border: '1px solid var(--w3-line)', background: 'rgba(5,13,28,0.72)', padding: 14 }}>
+              <div className="table-scroll-wrap" style={{ borderRadius: 14, border: '1px solid var(--w3-line)', background: 'rgba(5,13,28,0.72)', padding: 14 }}>
+                <div className="table-scroll-hint">
+                  {lang === 'ar' ? '← اسحب الجدول أفقيًا لعرض جميع الأعمدة' : 'Swipe table horizontally to inspect all columns →'}
+                </div>
                 <table className="telemetry-table">
                   <thead>
                     <tr>
@@ -587,7 +590,7 @@ export const AtelierHomePage: React.FC<AtelierHomePageProps> = ({ onZoomPlate })
                 </table>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 12 }}>
+              <div className="data-plates-2col">
                 {activeData.visualPlates.slice(0, 4).map((pl) => (
                   <button
                     key={pl.src}

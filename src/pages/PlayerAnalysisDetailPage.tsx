@@ -103,7 +103,7 @@ export const PlayerAnalysisDetailPage: React.FC<Props> = ({ onZoomPlate }) => {
             </div>
 
             {/* Verified Player Metrics Grid */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(185px, 1fr))', gap: 14 }}>
+            <div className="detail-metrics-grid">
               {player.metrics.map((m) => (
                 <div
                   key={m.label.en}
@@ -207,7 +207,7 @@ export const PlayerAnalysisDetailPage: React.FC<Props> = ({ onZoomPlate }) => {
         <h2 className="display-title" style={{ fontSize: '1.5rem', marginBottom: 16 }}>
           {lang === 'ar' ? `باقي اللاعبين الأربعة المختارين من ${t(player.matchLabel)}` : `Other 4 Selected Players — ${t(player.matchLabel)}`}
         </h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 14 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(220px, 100%), 1fr))', gap: 14 }}>
           {sameMatchPlayers.map((p) => (
             <Link
               key={p.slug}

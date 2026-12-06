@@ -83,7 +83,10 @@ export const DataReportDetailPage: React.FC<Props> = ({ onZoomPlate }) => {
           <h2 className="display-title" style={{ fontSize: '1.5rem', marginBottom: 16 }}>
             {lang === 'ar' ? 'جدول بيانات اللاعبين الموثق من التقرير' : 'Verified Player Telemetry Table'}
           </h2>
-          <div style={{ overflowX: 'auto' }}>
+          <div className="table-scroll-hint">
+            {lang === 'ar' ? '← اسحب الجدول أفقيًا لعرض جميع الأعمدة' : 'Swipe table horizontally to view all stats →'}
+          </div>
+          <div className="table-scroll-wrap">
             <table className="telemetry-table">
               <thead>
                 <tr>
@@ -114,7 +117,7 @@ export const DataReportDetailPage: React.FC<Props> = ({ onZoomPlate }) => {
             <h2 className="display-title" style={{ fontSize: '1.5rem', marginBottom: 16 }}>
               {lang === 'ar' ? 'الخرائط والرسوم البيانية الموثقة' : 'Verified Spatial & Statistical Plates'}
             </h2>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 14 }}>
+            <div className="coach-gallery-grid">
               {report.visualPlates.map((pl) => (
                 <button
                   key={pl.src}
@@ -154,13 +157,7 @@ export const DataReportDetailPage: React.FC<Props> = ({ onZoomPlate }) => {
           <iframe
             src={report.pdfSrc}
             title={t(report.title)}
-            style={{
-              width: '100%',
-              height: 'min(78vh, 840px)',
-              border: '1px solid var(--w3-line)',
-              borderRadius: 14,
-              background: '#050C18',
-            }}
+            className="pdf-iframe-frame"
           />
         </div>
       </div>
