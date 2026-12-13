@@ -1,10 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, ArrowUpLeft } from 'lucide-react';
-import { BRAND } from '../data/realPortfolioData';
+import { ANALYST_PROFILE, BRAND } from '../data/realPortfolioData';
 import { useLanguage } from '../context/LanguageContext';
 
-export const FourWorldNav: React.FC = () => {
+interface FourWorldNavProps {
+  onOpenProfile: () => void;
+}
+
+export const FourWorldNav: React.FC<FourWorldNavProps> = ({ onOpenProfile }) => {
   const { lang, toggleLang } = useLanguage();
   const location = useLocation();
   const navigate = useNavigate();
@@ -58,6 +62,15 @@ export const FourWorldNav: React.FC = () => {
       ar: 'تحليل اللاعبين',
       en: 'Player Analysis',
     },
+    {
+      num: '05',
+      cls: 'w5',
+      accent: '#DFB256',
+      to: '/#positional-references',
+      routePrefix: '/positions',
+      ar: 'مرجعيات المراكز',
+      en: 'Positional Refs',
+    },
   ];
 
   const handleWorldClick = (e: React.MouseEvent, to: string) => {
@@ -106,6 +119,21 @@ export const FourWorldNav: React.FC = () => {
           </nav>
 
           <div className="nav-right">
+            <button
+              type="button"
+              className="profile-trigger-btn"
+              onClick={onOpenProfile}
+              aria-label={lang === 'ar' ? 'بطاقة المحلل — أحمد محمود' : 'Analyst Profile — Ahmed Mahmoud'}
+            >
+              <img
+                src={ANALYST_PROFILE.portrait}
+                alt={ANALYST_PROFILE.fullNameAr}
+                className="profile-trigger-avatar"
+              />
+              <span className="profile-trigger-label">
+                {lang === 'ar' ? 'عن المحلل' : 'Analyst'}
+              </span>
+            </button>
             <button type="button" className="lang-pill" onClick={toggleLang}>
               {lang === 'ar' ? 'EN' : 'العربية'}
             </button>
@@ -122,7 +150,31 @@ export const FourWorldNav: React.FC = () => {
       </header>
 
       {open && (
-        <div className="mobile-sheet" role="dialog" aria-label="قائمة الأقسام الأربعة">
+        <div className="mobile-sheet" role="dialog" aria-label="قائمة الأقسام">
+          <button
+            type="button"
+            className="mobile-profile-card"
+            onClick={() => {
+              setOpen(false);
+              onOpenProfile();
+            }}
+          >
+            <img
+              src={ANALYST_PROFILE.portrait}
+              alt={ANALYST_PROFILE.fullNameAr}
+              className="mobile-profile-avatar"
+            />
+            <div style={{ textAlign: 'start', flex: 1, minWidth: 0 }}>
+              <div style={{ fontWeight: 800, fontSize: '0.96rem', color: '#F3EEE4' }}>
+                {lang === 'ar' ? ANALYST_PROFILE.fullNameAr : ANALYST_PROFILE.fullNameEn}
+              </div>
+              <div className="mono" style={{ fontSize: '0.68rem', color: '#DFB256', marginTop: 2 }}>
+                {ANALYST_PROFILE.specialization}
+              </div>
+            </div>
+            <ArrowUpLeft size={18} color="#DFB256" />
+          </button>
+
           {worlds.map((w) => (
             <a
               key={w.num}

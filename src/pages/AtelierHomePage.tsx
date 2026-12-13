@@ -24,6 +24,8 @@ import {
 } from '../data/realPortfolioData';
 import { useLanguage } from '../context/LanguageContext';
 import { LightboxPlate } from '../components/ImageLightbox';
+import { PositionalReferencesSection } from '../components/PositionalReferencesSection';
+import { AreasOfSpecializationSection } from '../components/AreasOfSpecializationSection';
 
 interface AtelierHomePageProps {
   onZoomPlate: (plate: LightboxPlate) => void;
@@ -51,12 +53,13 @@ export const AtelierHomePage: React.FC<AtelierHomePageProps> = ({ onZoomPlate })
 
   const marqueeItems = [
     'الأهلي 2–1 الزمالك · نهائي دوري الأبطال',
+    'ليفربول 0–3 مانشستر سيتي · Premier League',
     'ريال مدريد 4–1 لايبزيج · UCL',
     'تشيلسي 4–3 برايتون · Premier League',
     'الألمنيوم 3–2 سوهاج · دوري ممتاز ب',
     'تحليل باريس × برشلونة · صوت صاحب الدفتر',
     'تحليل بيراميدز × الأهلي · 10:36',
-    'تحليل ريال مدريد × روما · 9:16',
+    'مرجعيات المراكز · 54 حالة فيديو',
     'iQStats + برنامج صاحب الدفتر',
   ];
 
@@ -68,7 +71,7 @@ export const AtelierHomePage: React.FC<AtelierHomePageProps> = ({ onZoomPlate })
       ar: 'تقارير المدرب',
       en: 'COACH REPORTS',
       bg: '/media/coach/ahly-zamalek/videos/media-5-1.jpg',
-      count: { ar: '5 تقارير كاملة · 35 مقطع فيديو', en: '5 Full Reports · 35 Match Clips' },
+      count: { ar: '6 تقارير كاملة · 40 مقطع فيديو', en: '6 Full Reports · 40 Match Clips' },
       desc: {
         ar: 'ملفات مباريات احترافية موجّهة للجهاز الفني تجمع بين مشاهد الفيديو والحالات التكتيكية وبيانات iQStats.',
         en: 'Match dossiers engineered for coaching staff combining real match video clips, tactical phases, and iQStats data.',
@@ -98,7 +101,7 @@ export const AtelierHomePage: React.FC<AtelierHomePageProps> = ({ onZoomPlate })
       ar: 'تقارير البيانات',
       en: 'DATA REPORTS',
       bg: '/media/chelsea-brighton/towers-pressure.png',
-      count: { ar: '3 تقارير إحصائية · 47 صفحة PDF', en: '3 Data Reports · 47 PDF Pages' },
+      count: { ar: '4 تقارير إحصائية · 64 صفحة PDF', en: '4 Data Reports · 64 PDF Pages' },
       desc: {
         ar: 'بيانات خالصة مستخرجة من iQStats وبرنامج صاحب الدفتر والتاج الفردي بدون حشو نظري.',
         en: 'Pure match telemetry extracted from iQStats, Sahib Aldaftar engine, and individual event tagging.',
@@ -113,7 +116,7 @@ export const AtelierHomePage: React.FC<AtelierHomePageProps> = ({ onZoomPlate })
       ar: 'تحليل اللاعبين',
       en: 'PLAYER ANALYSIS',
       bg: '/media/coach/real-madrid-leipzig/images/image4.jpeg',
-      count: { ar: '10 تقارير فردية PDF · 5 لاعبين/مباراة', en: '10 Player Report PDFs · 5 / Match' },
+      count: { ar: '15 تقريراً فردياً PDF · 5 لاعبين/مباراة', en: '15 Player Report PDFs · 5 / Match' },
       desc: {
         ar: 'معرض فردي لاختيار خمسة لاعبين من كل مباراة مع بياناتهم الموثقة ومؤشر xG المخصص لكل لاعب.',
         en: 'Collector-style individual player showcase featuring 5 selected players per match with verified metrics & xG slots.',
@@ -150,8 +153,8 @@ export const AtelierHomePage: React.FC<AtelierHomePageProps> = ({ onZoomPlate })
               </span>
               <span>
                 {lang === 'ar'
-                  ? '4 عوالم متخصصة · 40 فيديو حقيقي · 3 تقارير بيانات PDF'
-                  : '4 Dedicated Worlds · 40 Real Videos · 3 Verified Data PDFs'}
+                  ? '6 تقارير مدرب · 99 فيديو حقيقي · 4 تقارير بيانات · 15 تقريراً فردياً'
+                  : '6 Coach Reports · 99 Real Videos · 4 Data PDFs · 15 Player Reports'}
               </span>
             </div>
           </div>
@@ -773,16 +776,26 @@ export const AtelierHomePage: React.FC<AtelierHomePageProps> = ({ onZoomPlate })
           >
             <span>
               {lang === 'ar'
-                ? 'تم دمج التقارير الفردية الكاملة (خريطة اللمسات + خريطة التمرير + خريطة الضغط + الـ PDF الأصلي) لجميع اللاعبين العشرة من برنامج صاحب الدفتر.'
-                : 'Complete Sahib Aldaftar Individual Player Reports (Touch Grid, Pass Map, Pressure Heatmap & Original PDF) are live for all 10 featured players.'}
+                ? 'تم دمج التقارير الفردية الكاملة (خريطة اللمسات + خريطة التمرير + خريطة الضغط + الـ PDF الأصلي) لجميع اللاعبين الخمسة عشر من برنامج صاحب الدفتر.'
+                : 'Complete Sahib Aldaftar Individual Player Reports (Touch Grid, Pass Map, Pressure Heatmap & Original PDF) are live for all 15 featured players.'}
             </span>
             <span className="mono" style={{ color: '#DFB256', fontSize: '0.72rem' }}>
               <Film size={12} style={{ display: 'inline', marginInlineEnd: 6 }} />
-              10 INDIVIDUAL REPORTS LIVE
+              15 INDIVIDUAL REPORTS LIVE
             </span>
           </div>
         </div>
       </section>
+
+      {/* ====================================================================
+          WORLD 05 — مرجعيات المراكز | POSITIONAL REFERENCES (54 VIDEO CLIPS)
+         ==================================================================== */}
+      <PositionalReferencesSection />
+
+      {/* ====================================================================
+          AREAS OF SPECIALIZATION — 14 PERFORMANCE ANALYSIS DISCIPLINES
+         ==================================================================== */}
+      <AreasOfSpecializationSection />
     </main>
   );
 };

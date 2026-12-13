@@ -21,7 +21,26 @@ export const BRAND = {
   siteUrl: 'https://ahmedmmahmoud460-hub.github.io',
 };
 
+export const ANALYST_PROFILE = {
+  fullNameAr: 'أحمد محمود محمد عزالدين',
+  fullNameEn: 'Ahmed Mahmoud Mohamed Ezzeldin',
+  educationAr: 'خريج حاسبات ونظم معلومات',
+  educationEn: 'B.Sc. in Computer Science & Information Systems',
+  specialization: 'Tactical Analysis & Performance Analysis',
+  locationAr: 'محافظة قنا - مركز فرشوط - قرية القبيبة',
+  locationEn: 'Qena Governorate · Farshout · Al-Qubaybah, Egypt',
+  email: 'ahmedmmhmoud460@gmail.com',
+  portrait: '/brand/ahmed-portrait.jpg',
+};
+
 export const SOCIAL_LINKS = [
+  {
+    id: 'email',
+    label: 'Email',
+    handle: 'ahmedmmhmoud460@gmail.com',
+    href: 'mailto:ahmedmmhmoud460@gmail.com',
+    color: '#DFB256',
+  },
   {
     id: 'whatsapp',
     label: 'WhatsApp',
@@ -51,6 +70,51 @@ export const SOCIAL_LINKS = [
     color: '#FF0050',
   },
 ] as const;
+
+export interface PositionalClip {
+  id: string;
+  index: string;
+  videoSrc: string;
+  posterSrc: string;
+  duration: string;
+  title: LocalizedText;
+  conceptTag?: string;
+}
+
+export interface PositionalCategory {
+  slug: string;
+  index: string;
+  code: string;
+  title: LocalizedText;
+  subtitle: LocalizedText;
+  description: LocalizedText;
+  accent: string;
+  coverPoster: string;
+  clips: PositionalClip[];
+}
+
+export type SpecializationIconKey =
+  | 'tactical'
+  | 'match'
+  | 'performance'
+  | 'video'
+  | 'opposition'
+  | 'player'
+  | 'buildup'
+  | 'pressing'
+  | 'defense'
+  | 'transition'
+  | 'setpiece'
+  | 'data'
+  | 'tagging'
+  | 'structure';
+
+export interface SpecializationItem {
+  id: string;
+  title: string;
+  description: string;
+  icon: SpecializationIconKey;
+}
 
 export interface CoachPhaseVideo {
   id: string;
@@ -907,6 +971,131 @@ export const COACH_REPORTS: CoachReport[] = [
       { src: '/media/coach/aluminium-sohag/images/image11.png', caption: { ar: 'خريطة الضغط الحرارية (iQStats)', en: 'Pressure Heatmap (iQStats)' } },
     ],
   },
+  {
+    slug: 'liverpool-vs-man-city',
+    index: '06',
+    title: { ar: 'تحليل أداء ليفربول أمام مانشستر سيتي', en: 'Liverpool vs Manchester City — Tactical Match Report' },
+    matchBadge: 'PREMIER LEAGUE',
+    competition: { ar: 'الدوري الإنجليزي الممتاز', en: 'Premier League' },
+    date: '11 / 10 / 2026',
+    score: '0 – 3',
+    formation: '4-2-3-1',
+    focusTeam: { ar: 'ليفربول', en: 'Liverpool' },
+    dataSource: { ar: 'فيديو المباراة (5 مقاطع) + بيانات iQStats و Sahib Aldaftar', en: 'Match Video (5 Clips) + iQStats & Sahib Aldaftar Data' },
+    heroPoster: '/media/coach/liverpool-man-city/videos/media1.jpg',
+    slidesCount: 12,
+    videosCount: 5,
+    overview: {
+      ar: 'تقرير فني موجه للجهاز الفني لتحليل أداء ليفربول أمام مانشستر سيتي (0–3) عبر 5 مراحل فيديو كاملة: بناء اللعب وتطوير الهجمة، الضغط العالي، الضغط المتوسط (قبل وبعد طرد جرافنبيرخ)، والتحولات الهجومية والدفاعية مع اختبار كل ملاحظة بالبيانات.',
+      en: 'Coach-directed tactical analysis of Liverpool vs Manchester City (0–3) across 5 full video phases: Build-up & Progression, High Press, Mid Block (pre/post Gravenberch red card), and Transitions — cross-checked against iQStats data.',
+    },
+    headlineStats: [
+      { value: '84%', label: { ar: 'دقة التمرير (263 تمريرة)', en: 'Pass Accuracy (263 Passes)' } },
+      { value: '129', label: { ar: 'ضغطة دفاعية (56% بنصف الخصم)', en: 'Pressures (56% Opp. Half)' } },
+      { value: '80%', label: { ar: 'نجاح المراوغات (16 من 20)', en: 'Dribbles Won (16/20)' } },
+      { value: '9 / 15', label: { ar: 'تجاوز بالمراوغة على الجبهة اليمنى', en: 'Dribbled Past — Right Flank' } },
+    ],
+    phases: [
+      {
+        id: 'lmc-buildup',
+        phaseCode: '01 · BUILD-UP & PROGRESSION',
+        phaseTitle: { ar: 'بناء اللعب وتطوير الهجمة (02:13)', en: 'Build-up & Progression (02:13)' },
+        videoSrc: '/media/coach/liverpool-man-city/videos/media1.mp4',
+        posterSrc: '/media/coach/liverpool-man-city/videos/media1.jpg',
+        casesMeta: { ar: 'بناء من الجبهة اليسرى + تطوير يميناً · 02:13', en: 'Left-flank build-up & right-side progression · 02:13' },
+        summary: {
+          ar: 'اعتمد ليفربول في بناء اللعب على الخروج بالكرة من الجبهة اليسرى ثم تحويل اللعب إلى الجبهة اليمنى، مع نزول ماك أليستر للمساعدة في الخروج وقدرة جرافنبيرخ على التقدم بالمراوغات الفردية (5/5). بعد طرد جرافنبيرخ زاد الاعتماد على الكرات الطويلة.',
+          en: 'Liverpool built out down the left before switching right, with Mac Allister dropping to assist and Gravenberch breaking pressure via dribbles (5/5). After Gravenberch’s dismissal, Liverpool shifted heavily to long balls.',
+        },
+        observations: [
+          { ar: 'الخروج من اليسار: أقوى الروابط بين فان دايك وكيركيز (16 تمريرة متبادلة)، فان دايك وماك أليستر (16)، وأليسون وفان دايك (15).', en: 'Left build-up links: Van Dijk–Kerkez (16), Van Dijk–Mac Allister (16), Alisson–Van Dijk (15).' },
+          { ar: 'المحور والمراوغة: ماك أليستر 36 تمريرة، وجرافنبيرخ 5/5 مراوغات ناجحة.', en: 'Pivot & carrying: Mac Allister 36 passes; Gravenberch 5/5 successful dribbles.' },
+          { ar: 'الثقل يميناً في التطوير: 10 من 20 محاولة مراوغة في العمود الأيمن (7 ناجحة) مقابل 5 يساراً، و3 أخطاء مكتسبة هجومياً كلها يميناً.', en: 'Right-lane progression load: 10 of 20 dribble attempts down the right channel (7 won) vs 5 left; all 3 attacking fouls won on the right.' },
+        ],
+      },
+      {
+        id: 'lmc-highpress',
+        phaseCode: '02 · HIGH PRESS',
+        phaseTitle: { ar: 'الضغط العالي (02:20)', en: 'High Press (02:20)' },
+        videoSrc: '/media/coach/liverpool-man-city/videos/media2.mp4',
+        posterSrc: '/media/coach/liverpool-man-city/videos/media2.jpg',
+        casesMeta: { ar: '129 ضغطة دفاعية · 56% في نصف المنافس · 02:20', en: '129 pressures · 56% in opp. half · 02:20' },
+        summary: {
+          ar: 'اعتمد الضغط العالي على ثلاثة لاعبين (المهاجم كوماس، صانع الألعاب فيرتز، وجرافنبيرخ) بينما عاد الجناحان لمساندة الظهيرين، مع رقابة ماك أليستر لرودري وجرافنبيرخ لإنزو. قطع ليفربول الكرة أحياناً لكن الجبهة اليمنى كانت أبرز مشكلات الضغط.',
+          en: 'Three-man high press led by Koumas, Wirtz, and Gravenberch with wingers tracking full-backs and man-orientation on City’s pivots. City bypassed the press in key spells, exposing Liverpool’s right flank.',
+        },
+        observations: [
+          { ar: 'الثلاثي الضاغط: فيرتز (27) وكوماس (22) أعلى ضغطات الفريق، وجرافنبيرخ (9 قبل الطرد).', en: 'Pressing trio: Wirtz (27) and Koumas (22) led team pressures, with Gravenberch at 9 prior to dismissal.' },
+          { ar: 'عودة الجناحين: مونيوز 11 وباركولا 15 ضغطة، و56% من الـ129 ضغطة في نصف المنافس.', en: 'Winger tracking: Munoz (11) and Barcola (15) pressures; 56% of 129 pressures occurred in opponent’s half.' },
+          { ar: 'اليمين الأضعف ضغطاً: العمود الأيمن 28 ضغطة (22%) مقابل 37 (29%) في الأيسر، وأراوخو 6 ضغطات فقط.', en: 'Weakest pressing lane on right: 28 pressures (22%) vs 37 (29%) left; Araujo recorded only 6 pressures.' },
+        ],
+      },
+      {
+        id: 'lmc-midblock',
+        phaseCode: '03 · MID BLOCK',
+        phaseTitle: { ar: 'الضغط المتوسط — قبل وبعد الطرد (01:20)', en: 'Mid Block — Pre & Post Red Card (01:20)' },
+        videoSrc: '/media/coach/liverpool-man-city/videos/media3.mp4',
+        posterSrc: '/media/coach/liverpool-man-city/videos/media3.jpg',
+        casesMeta: { ar: '4-4-2 → 4-4-1 بعد الطرد · الأهداف 62′ و65′ و75′ · 01:20', en: '4-4-2 → 4-4-1 after dismissal · Goals 62′, 65′, 75′ · 01:20' },
+        summary: {
+          ar: 'اعتمد ليفربول على شكل 4-4-2 في الضغط المتوسط، وبعد طرد جرافنبيرخ تحول الفريق إلى 4-4-1 ما خلق نقصاً عددياً بالوسط وكشف الجبهة اليمنى التي كان جرافنبيرخ يغطيها — لتأتي الأهداف الثلاثة كلها من تلك الجبهة خلال 13 دقيقة.',
+          en: 'Liverpool defended in a 4-4-2 mid-block before dropping into 4-4-1 after Gravenberch’s dismissal. Losing his right-side shuttle cover left the right flank exposed, conceding all 3 goals from that lane inside 13 minutes.',
+        },
+        observations: [
+          { ar: 'تراجع الضغط: 96 ضغطة في الشوط الأول مقابل 33 في الثاني، وتراجع الصراعات من 23 إلى 11.', en: 'Pressing drop-off: 96 pressures in H1 vs 33 in H2; duels dropped from 23 to 11.' },
+          { ar: 'العبء على اليمين: تجاوز اللاعبين بالمراوغة 9 مرات من 15 على أراوخو ومونيوز (60%) مقابل 3 على كيركيز.', en: 'Right-flank overload: 9 of 15 dribbled-past events occurred against Araujo & Munoz (60%) vs 3 on Kerkez.' },
+          { ar: 'الانهيار السريع: أهداف مانشستر سيتي جاءت في الدقائق 62′ و65′ و75′ خلال 13 دقيقة فقط.', en: 'Rapid collapse: City scored at 62′, 65′, and 75′ — three goals inside 13 minutes.' },
+        ],
+      },
+      {
+        id: 'lmc-att-trans',
+        phaseCode: '04 · ATTACKING TRANSITION',
+        phaseTitle: { ar: 'التحول الهجومي (02:18)', en: 'Attacking Transition (02:18)' },
+        videoSrc: '/media/coach/liverpool-man-city/videos/media4.mp4',
+        posterSrc: '/media/coach/liverpool-man-city/videos/media4.jpg',
+        casesMeta: { ar: '80% نجاح مراوغات · 14/16 كرات عالية ناجحة · 02:18', en: '80% dribble success · 14/16 lofted passes · 02:18' },
+        summary: {
+          ar: 'اعتمد ليفربول في التحولات الهجومية على استغلال سرعة الأجنحة (مونيوز وباركولا)، والكرات الطويلة التي تغيّر اتجاه اللعب لاستهداف المساحات خلف دفاع مانشستر سيتي.',
+          en: 'Attacking transitions focused on wide pace (Munoz & Barcola) and diagonal long switches attacking the space in behind Manchester City’s defensive line.',
+        },
+        observations: [
+          { ar: 'الأجنحة والمراوغة: 16 من 20 مراوغة ناجحة (80%): مونيوز 4/5 وباركولا 3/4 وجرافنبيرخ 5/5.', en: 'Wide dribbling threat: 16/20 dribbles completed (80%) — Munoz 4/5, Barcola 3/4, Gravenberch 5/5.' },
+          { ar: 'الكرات العالية فعّالة: 14 من 16 ناجحة (3/3 لكل من فان دايك وماك أليستر وجرافنبيرخ).', en: 'Effective switches: 14/16 high passes completed (3/3 each by Van Dijk, Mac Allister, and Gravenberch).' },
+        ],
+      },
+      {
+        id: 'lmc-def-trans',
+        phaseCode: '05 · DEFENSIVE TRANSITION',
+        phaseTitle: { ar: 'التحول الدفاعي (01:15)', en: 'Defensive Transition (01:15)' },
+        videoSrc: '/media/coach/liverpool-man-city/videos/media5.mp4',
+        posterSrc: '/media/coach/liverpool-man-city/videos/media5.jpg',
+        casesMeta: { ar: '63% استعادات في نصف ليفربول · 22 تشتيتة · 01:15', en: '63% recoveries in own half · 22 clearances · 01:15' },
+        summary: {
+          ar: 'لم يعتمد ليفربول بصورة مستمرة على الضغط العكسي فور فقدان الكرة؛ بل تراجع خط الدفاع ليكوّن خطاً دفاعياً واحداً مع عودة الجناحين لمساندة الخط الخلفي.',
+          en: 'Rather than sustained immediate counter-pressing, Liverpool’s back line dropped into a single defensive line with both wingers recovering deep to support.',
+        },
+        observations: [
+          { ar: 'التراجع: 19 من 30 استعادة (63%) داخل نصف ملعب ليفربول، و15 من 22 تشتيتة لخط الدفاع الرباعي.', en: 'Deep recovery profile: 19/30 recoveries (63%) inside Liverpool’s half; 15/22 clearances by the back four.' },
+          { ar: 'لا ضغط فوري لإيقاف المرتدة: 0 أخطاء تكتيكية مسجّلة ضمن 11 خطأ مرتكباً، وأليسون تصدّى لـ 2 من 5 تسديدات (40%).', en: 'Zero tactical fouls recorded among 11 fouls committed; Alisson saved 2 of 5 shots on target (40%).' },
+        ],
+      },
+    ],
+    keyTakeaways: [
+      { ar: 'الجبهة اليمنى هي القاسم المشترك: ظهرت مشكلتها في الضغط العالي، وتضاعفت في الكتلة المتوسطة بعد طرد جرافنبيرخ الذي كان يساعد في تغطيتها، وانتهت بالأهداف الثلاثة (62′، 65′، 75′).', en: 'The right flank was the decisive structural fault line: vulnerable in the high press, compounded after Gravenberch’s dismissal, and the source of all three conceded goals (62′, 65′, 75′).' },
+      { ar: '60% من حالات تجاوز اللاعبين بالمراوغة (9 من 15) وقعت على أراوخو ومونيوز، وتضاعفت مسافة التغطية عن أراوخو من ≈15م بوجود جرافنبيرخ إلى ≈28م بعد خروجه.', en: '60% of dribbled-past events (9/15) targeted Araujo & Munoz, with average pivot cover distance to Araujo stretching from ~15m to ~28m after Gravenberch’s exit.' },
+    ],
+    coachingPoints: [
+      { ar: 'تأمين التغطية العرضية على الجبهة اليمنى في الضغط العالي والكتلة المتوسطة خاصة عند النقص العددي (4-4-1).', en: 'Reinforce horizontal cover on the right flank across both high press and 4-4-1 mid-block phases.' },
+      { ar: 'استثمار جودة التحولات الهجومية (80% مراوغات و14/16 كرات عالية) بإنهاء هجومي أكثر فاعلية (8 تسديدات فقط، 3 على المرمى).', en: 'Convert high transition efficiency (80% dribbles, 14/16 switches) into higher-quality shot creation (only 8 shots, 3 on target).' },
+    ],
+    galleryImages: [
+      { src: '/media/coach/liverpool-man-city/images/01-match-overview.jpg', caption: { ar: 'نظرة عامة على المباراة وسياق الأهداف الثلاثة (62′، 65′، 75′)', en: 'Match Overview & Three-Goal Timeline (62′, 65′, 75′)' } },
+      { src: '/media/coach/liverpool-man-city/images/02-starting-formation.jpg', caption: { ar: 'التشكيل الأساسي لليفربول (4-2-3-1)', en: 'Liverpool Starting XI & 4-2-3-1 Shape' } },
+      { src: '/media/coach/liverpool-man-city/images/03-tactical-problems.jpg', caption: { ar: 'أبرز المشكلات التكتيكية — قبل وبعد الطرد (تجاوز بالمراوغة 9/15 يميناً)', en: 'Key Tactical Problems — Pre/Post Red Card (9/15 Dribbled Past Right)' } },
+      { src: '/media/coach/liverpool-man-city/images/04-final-assessment.jpg', caption: { ar: 'التقييم التكتيكي النهائي: الفكرة × ما نجح × ما لم ينجح', en: 'Final Tactical Assessment: The Plan vs What Worked vs What Failed' } },
+      { src: '/media/coach/liverpool-man-city/images/05-iqstats-appendix.jpg', caption: { ar: 'ملحق رسوم مرجعية من iQStats (الضغطات والمراوغات والتسديدات)', en: 'iQStats Appendix Charts (Pressures, Dribbles & Shots)' } },
+    ],
+  },
 ];
 
 /* ==========================================================================
@@ -1104,6 +1293,52 @@ export const DATA_REPORTS: DataReportItem[] = [
     visualPlates: [
       { src: '/media/coach/aluminium-sohag/images/image2.png', title: { ar: 'شبكة التمرير حسب الأثلاث', en: 'Pass Network by Third' } },
       { src: '/media/coach/aluminium-sohag/images/image11.png', title: { ar: 'خريطة حرارة الضغط (الشوطان)', en: 'Pressure Heatmap (Both Halves)' } },
+    ],
+  },
+  {
+    slug: 'liverpool-man-city-data',
+    index: '04',
+    title: { ar: 'تقرير بيانات ليفربول × مانشستر سيتي', en: 'Liverpool vs Manchester City — Data Report' },
+    match: { ar: 'ليفربول 0–3 مانشستر سيتي', en: 'Liverpool 0–3 Manchester City' },
+    competition: { ar: 'الدوري الإنجليزي الممتاز', en: 'Premier League' },
+    date: '11 / 10 / 2026',
+    sourceEngine: { ar: 'برنامج صاحب الدفتر · 587 حدثاً مسجلاً', en: 'Sahib Aldaftar Engine · 587 Events Tagged' },
+    pagesCount: 17,
+    pdfSrc: '/media/data-reports/liverpool-man-city-sahib-aldaftar.pdf',
+    coverImage: '/media/liverpool-man-city/shots-pressure-3d.png',
+    kpis: [
+      { value: '587', label: { ar: 'إجمالي الأحداث المسجلة', en: 'Events Tagged' }, sub: '4-2-3-1' },
+      { value: '263', label: { ar: 'التمريرات (دقة 84%)', en: 'Passes (84% Acc.)' }, sub: '74 H1 / 189 H2' },
+      { value: '129', label: { ar: 'الضغط الدفاعي', en: 'Pressures' }, sub: 'فيرتز 27 · كوماس 22' },
+      { value: '30 (15)', label: { ar: 'الاستعادات (نصف الخصم)', en: 'Recoveries (Opp.)' }, sub: '50% متقدمة' },
+      { value: '8 (3)', label: { ar: 'التسديدات (مرمى)', en: 'Shots (OT)' }, sub: '38% على المرمى' },
+      { value: '16 / 20', label: { ar: 'المراوغات الناجحة', en: 'Dribbles Won' }, sub: '80% نجاح' },
+    ],
+    tableHeaders: [
+      { ar: 'اللاعب', en: 'Player' },
+      { ar: 'تمرير أرضي', en: 'Ground Pass' },
+      { ar: 'مراوغات', en: 'Dribbles' },
+      { ar: 'تسديدات (مرمى)', en: 'Shots (OT)' },
+      { ar: 'ضغط', en: 'Pressures' },
+      { ar: 'استخلاص', en: 'Recoveries' },
+    ],
+    playerRows: [
+      { player: '4. فان دايك', col1: '35/36', col2: '—', col3: '—', col4: '3', col5: '2 (0 خصم)' },
+      { player: '10. ماك أليستر', col1: '27/30', col2: '1/1', col3: '3 (0)', col4: '16', col5: '1 (1 خصم)' },
+      { player: '7. فيرتز', col1: '16/24', col2: '1/1', col3: '2 (0)', col4: '27', col5: '5 (3 خصم)' },
+      { player: '38. جرافنبيرخ', col1: '14/18', col2: '5/5', col3: '2 (2)', col4: '9', col5: '4 (1 خصم)' },
+      { player: '1. أليسون', col1: '18/21', col2: '1/1', col3: '—', col4: '—', col5: '5 (2 خصم)' },
+      { player: '6. كيركيز', col1: '22/30', col2: '1/1', col3: '—', col4: '12', col5: '2 (2 خصم)' },
+      { player: '23. مونيوز', col1: '10/11', col2: '4/5', col3: '1 (1)', col4: '11', col5: '1 (0 خصم)' },
+      { player: '29. باركولا', col1: '11/12', col2: '3/4', col3: '—', col4: '15', col5: '3 (2 خصم)' },
+      { player: '33. أراوخو', col1: '19/21', col2: '0/1', col3: '—', col4: '6', col5: '4 (3 خصم)' },
+      { player: '67. كوماس', col1: '6/6', col2: '0/1', col3: '—', col4: '22', col5: '2 (1 خصم)' },
+    ],
+    visualPlates: [
+      { src: '/media/liverpool-man-city/pressure-heatmap.png', title: { ar: 'خريطة حرارة الضغط الدفاعي', en: 'Pressure Heatmap' } },
+      { src: '/media/liverpool-man-city/pass-network.png', title: { ar: 'شبكة التمرير حسب الأثلاث', en: 'Pass Network by Third' } },
+      { src: '/media/liverpool-man-city/shots-pressure-3d.png', title: { ar: 'أبراج التسديدات والضغط 3D', en: '3D Shots & Pressure Towers' } },
+      { src: '/media/liverpool-man-city/recoveries-duels-3d.png', title: { ar: 'أبراج الاستخلاص والصراعات 3D', en: '3D Recoveries & Duels Towers' } },
     ],
   },
 ];
@@ -1406,9 +1641,367 @@ export const PLAYER_ANALYSES: PlayerDossier[] = [
     reportImage: '/media/players/romeo-lavia-chelsea-brighton.png',
     reportPdf: '/media/players/romeo-lavia-chelsea-brighton.pdf',
   },
+
+  // MATCH SET 3: Liverpool 0-3 Manchester City (5 Players — Sahib Aldaftar Individual Player Reports)
+  {
+    slug: 'alisson-liverpool-man-city',
+    matchGroupId: 'liv-mci',
+    matchLabel: { ar: 'ليفربول 0–3 مانشستر سيتي', en: 'Liverpool 0–3 Manchester City' },
+    competition: { ar: 'الدوري الإنجليزي الممتاز', en: 'Premier League' },
+    matchDate: '11 / 10 / 2026',
+    sourceEngine: { ar: 'تقرير اللاعب الفردي · SAHIB ALDAFTAR', en: 'Individual Player Report · SAHIB ALDAFTAR' },
+    number: '1',
+    nameAr: 'أليسون بيكر',
+    nameEn: 'Alisson Becker',
+    teamAr: 'ليفربول',
+    teamEn: 'Liverpool',
+    touches: '36 (H1:20 / H2:16)',
+    progPass: '4',
+    passesPct: '79% (19/24)',
+    accent: '#DFB256',
+    metrics: [
+      { label: { ar: 'اللمسات (Touches)', en: 'Touches' }, value: '36 (H1:20 · H2:16)' },
+      { label: { ar: 'دقة التمرير (Passes)', en: 'Passes' }, value: '79% (19/24)' },
+      { label: { ar: 'تمريرات تقدمية (Prog Pass)', en: 'Prog Pass' }, value: '4' },
+      { label: { ar: 'تصديات الحارس (Saves)', en: 'GK Saved Shots' }, value: '2' },
+      { label: { ar: 'استخلاص الكرة (Recovery)', en: 'Ball Recoveries' }, value: '5' },
+      { label: { ar: 'المراوغات والأهداف المستقبلة', en: 'Dribbles / Conceded' }, value: '1/1 · 3' },
+    ],
+    relatedReportSlug: 'liverpool-man-city-data',
+    relatedCoachSlug: 'liverpool-vs-man-city',
+    reportImage: '/media/players/alisson-liverpool-man-city.png',
+    reportPdf: '/media/players/alisson-liverpool-man-city.pdf',
+  },
+  {
+    slug: 'van-dijk-liverpool-man-city',
+    matchGroupId: 'liv-mci',
+    matchLabel: { ar: 'ليفربول 0–3 مانشستر سيتي', en: 'Liverpool 0–3 Manchester City' },
+    competition: { ar: 'الدوري الإنجليزي الممتاز', en: 'Premier League' },
+    matchDate: '11 / 10 / 2026',
+    sourceEngine: { ar: 'تقرير اللاعب الفردي · SAHIB ALDAFTAR', en: 'Individual Player Report · SAHIB ALDAFTAR' },
+    number: '4',
+    nameAr: 'فيرجيل فان دايك',
+    nameEn: 'Virgil van Dijk',
+    teamAr: 'ليفربول',
+    teamEn: 'Liverpool',
+    touches: '54 (H1:44 / H2:10)',
+    progPass: '7',
+    passesPct: '98% (40/41)',
+    accent: '#00E5A0',
+    metrics: [
+      { label: { ar: 'اللمسات (Touches)', en: 'Touches' }, value: '54 (H1:44 · H2:10)' },
+      { label: { ar: 'دقة التمرير (Passes)', en: 'Passes' }, value: '98% (40/41)' },
+      { label: { ar: 'تمريرات تقدمية (Prog Pass)', en: 'Prog Pass' }, value: '7' },
+      { label: { ar: 'الصراعات (Duels)', en: 'Duels' }, value: '2 / 2 (100%)' },
+      { label: { ar: 'التمرير الأرضي والعالي', en: 'Ground / High Pass' }, value: '35/36 · 3/3' },
+      { label: { ar: 'الإبعادات والضغط', en: 'Clearances / Press' }, value: '3 · 3' },
+    ],
+    relatedReportSlug: 'liverpool-man-city-data',
+    relatedCoachSlug: 'liverpool-vs-man-city',
+    reportImage: '/media/players/van-dijk-liverpool-man-city.png',
+    reportPdf: '/media/players/van-dijk-liverpool-man-city.pdf',
+  },
+  {
+    slug: 'gravenberch-liverpool-man-city',
+    matchGroupId: 'liv-mci',
+    matchLabel: { ar: 'ليفربول 0–3 مانشستر سيتي', en: 'Liverpool 0–3 Manchester City' },
+    competition: { ar: 'الدوري الإنجليزي الممتاز', en: 'Premier League' },
+    matchDate: '11 / 10 / 2026',
+    sourceEngine: { ar: 'تقرير اللاعب الفردي · SAHIB ALDAFTAR', en: 'Individual Player Report · SAHIB ALDAFTAR' },
+    number: '38',
+    nameAr: 'ريان جرافنبيرخ',
+    nameEn: 'Ryan Gravenberch',
+    teamAr: 'ليفربول',
+    teamEn: 'Liverpool',
+    touches: '57 (H1:45 / H2:12)',
+    progPass: '3',
+    passesPct: '83% (20/24)',
+    accent: '#F05A3E',
+    metrics: [
+      { label: { ar: 'اللمسات (Touches)', en: 'Touches' }, value: '57 (H1:45 · H2:12)' },
+      { label: { ar: 'دقة التمرير (Passes)', en: 'Passes' }, value: '83% (20/24)' },
+      { label: { ar: 'المراوغات (Dribbles)', en: 'Dribbles' }, value: '5 / 5 (100%)' },
+      { label: { ar: 'تمريرات تقدمية (Prog Pass)', en: 'Prog Pass' }, value: '3' },
+      { label: { ar: 'الضغط والاستخلاص', en: 'Press / Recovery' }, value: '9 · 4' },
+      { label: { ar: 'التسديدات والاعتراضات', en: 'Shots / Interceptions' }, value: '2 · 2' },
+    ],
+    relatedReportSlug: 'liverpool-man-city-data',
+    relatedCoachSlug: 'liverpool-vs-man-city',
+    reportImage: '/media/players/gravenberch-liverpool-man-city.png',
+    reportPdf: '/media/players/gravenberch-liverpool-man-city.pdf',
+  },
+  {
+    slug: 'mac-allister-liverpool-man-city',
+    matchGroupId: 'liv-mci',
+    matchLabel: { ar: 'ليفربول 0–3 مانشستر سيتي', en: 'Liverpool 0–3 Manchester City' },
+    competition: { ar: 'الدوري الإنجليزي الممتاز', en: 'Premier League' },
+    matchDate: '11 / 10 / 2026',
+    sourceEngine: { ar: 'تقرير اللاعب الفردي · SAHIB ALDAFTAR', en: 'Individual Player Report · SAHIB ALDAFTAR' },
+    number: '10',
+    nameAr: 'أليكسيس ماك أليستر',
+    nameEn: 'Alexis Mac Allister',
+    teamAr: 'ليفربول',
+    teamEn: 'Liverpool',
+    touches: '67 (H1:44 / H2:23)',
+    progPass: '10',
+    passesPct: '89% (32/36)',
+    accent: '#3B82F6',
+    metrics: [
+      { label: { ar: 'اللمسات (Touches)', en: 'Touches' }, value: '67 (H1:44 · H2:23)' },
+      { label: { ar: 'دقة التمرير (Passes)', en: 'Passes' }, value: '89% (32/36)' },
+      { label: { ar: 'تمريرات تقدمية (Prog Pass)', en: 'Prog Pass' }, value: '10 (الأعلى)' },
+      { label: { ar: 'الضغط الدفاعي (Pressure)', en: 'Pressures' }, value: '16' },
+      { label: { ar: 'التسديدات والإبعادات', en: 'Shots / Clearances' }, value: '3 · 3' },
+      { label: { ar: 'المراوغات والاعتراضات', en: 'Dribbles / Int.' }, value: '1/1 · 2' },
+    ],
+    relatedReportSlug: 'liverpool-man-city-data',
+    relatedCoachSlug: 'liverpool-vs-man-city',
+    reportImage: '/media/players/mac-allister-liverpool-man-city.png',
+    reportPdf: '/media/players/mac-allister-liverpool-man-city.pdf',
+  },
+  {
+    slug: 'wirtz-liverpool-man-city',
+    matchGroupId: 'liv-mci',
+    matchLabel: { ar: 'ليفربول 0–3 مانشستر سيتي', en: 'Liverpool 0–3 Manchester City' },
+    competition: { ar: 'الدوري الإنجليزي الممتاز', en: 'Premier League' },
+    matchDate: '11 / 10 / 2026',
+    sourceEngine: { ar: 'تقرير اللاعب الفردي · SAHIB ALDAFTAR', en: 'Individual Player Report · SAHIB ALDAFTAR' },
+    number: '7',
+    nameAr: 'فلوريان فيرتز',
+    nameEn: 'Florian Wirtz',
+    teamAr: 'ليفربول',
+    teamEn: 'Liverpool',
+    touches: '80 (H1:68 / H2:12)',
+    progPass: '4',
+    passesPct: '63% (17/27)',
+    accent: '#D7FF3F',
+    metrics: [
+      { label: { ar: 'اللمسات (Touches)', en: 'Touches' }, value: '80 (H1:68 · H2:12)' },
+      { label: { ar: 'الضغط الدفاعي (Pressure)', en: 'Pressures' }, value: '27 (الأعلى)' },
+      { label: { ar: 'دقة التمرير (Passes)', en: 'Passes' }, value: '63% (17/27)' },
+      { label: { ar: 'تمريرات تقدمية (Prog Pass)', en: 'Prog Pass' }, value: '4' },
+      { label: { ar: 'الاستخلاص والعرضيات', en: 'Recoveries / Crosses' }, value: '5 · 5' },
+      { label: { ar: 'المراوغات والصراعات', en: 'Dribbles / Duels' }, value: '1/1 · 2/3' },
+    ],
+    relatedReportSlug: 'liverpool-man-city-data',
+    relatedCoachSlug: 'liverpool-vs-man-city',
+    reportImage: '/media/players/wirtz-liverpool-man-city.png',
+    reportPdf: '/media/players/wirtz-liverpool-man-city.pdf',
+  },
 ];
 
 export const PLAYER_MATCH_GROUPS = [
   { id: 'rm-leipzig', label: { ar: 'ريال مدريد 4–1 لايبزيج (5 لاعبين)', en: 'Real Madrid 4–1 RB Leipzig (5 Players)' } },
   { id: 'che-bha', label: { ar: 'تشيلسي 4–3 برايتون (5 لاعبين)', en: 'Chelsea 4–3 Brighton (5 Players)' } },
+  { id: 'liv-mci', label: { ar: 'ليفربول 0–3 مانشستر سيتي (5 لاعبين)', en: 'Liverpool 0–3 Man City (5 Players)' } },
+];
+
+/* ==========================================================================
+   SECTION 5: مرجعيات المراكز — POSITIONAL REFERENCES (54 REAL VIDEO CLIPS)
+   Strictly sourced from D:\شغل ميديا\مرجعيات المراكز
+   ========================================================================== */
+export const POSITIONAL_REFERENCES: PositionalCategory[] = [
+  {
+    slug: 'defenders',
+    index: '01',
+    code: 'CB · CENTER-BACKS',
+    title: { ar: 'مرجعيات قلب الدفاع', en: 'Center-Backs References' },
+    subtitle: { ar: 'المدافعين · 12 حالة فيديو تعليمية', en: 'Defenders · 12 Annotated Video Cases' },
+    description: {
+      ar: 'مكتبة مرجعية تفاعلية توضح المهام التكتيكية المطلوبة من قلب الدفاع: توقيت صعود الخط الدفاعي، التغطية والرقابة، اتخاذ القرار الصحيح مقابل الخاطئ، وقراءة المساحات داخل وحول منطقة الجزاء.',
+      en: 'Applied positional video library illustrating core center-back responsibilities: defensive line step-up timing, marking orientation, correct vs. incorrect interventions, and spatial protection.',
+    },
+    accent: '#DFB256',
+    coverPoster: '/media/positions/defenders/def-01.jpg',
+    clips: [
+      { id: 'def-01', index: '01', videoSrc: '/media/positions/defenders/def-01.mp4', posterSrc: '/media/positions/defenders/def-01.jpg', duration: '00:09', title: { ar: 'توقيت صعود الخط الدفاعي', en: 'Defensive Line Step-Up' }, conceptTag: 'Defensive Line Step-Up' },
+      { id: 'def-02', index: '02', videoSrc: '/media/positions/defenders/def-02.mp4', posterSrc: '/media/positions/defenders/def-02.jpg', duration: '00:13', title: { ar: 'مرجعية قلب الدفاع #02', en: 'Center-Back Reference #02' } },
+      { id: 'def-03', index: '03', videoSrc: '/media/positions/defenders/def-03.mp4', posterSrc: '/media/positions/defenders/def-03.jpg', duration: '00:11', title: { ar: 'مرجعية قلب الدفاع #03', en: 'Center-Back Reference #03' } },
+      { id: 'def-04', index: '04', videoSrc: '/media/positions/defenders/def-04.mp4', posterSrc: '/media/positions/defenders/def-04.jpg', duration: '00:08', title: { ar: 'مرجعية قلب الدفاع #04', en: 'Center-Back Reference #04' } },
+      { id: 'def-05', index: '05', videoSrc: '/media/positions/defenders/def-05.mp4', posterSrc: '/media/positions/defenders/def-05.jpg', duration: '00:17', title: { ar: 'اتخاذ القرار الصحيح داخل المنطقة', en: 'Correct Action — Box Defending' }, conceptTag: 'Correct Action' },
+      { id: 'def-06', index: '06', videoSrc: '/media/positions/defenders/def-06.mp4', posterSrc: '/media/positions/defenders/def-06.jpg', duration: '00:10', title: { ar: 'تصرف خاطئ مقابل المسار الصحيح', en: 'Incorrect Action vs Optimal Path' }, conceptTag: 'Incorrect Action' },
+      { id: 'def-07', index: '07', videoSrc: '/media/positions/defenders/def-07.mp4', posterSrc: '/media/positions/defenders/def-07.jpg', duration: '00:25', title: { ar: 'مرجعية قلب الدفاع #07', en: 'Center-Back Reference #07' } },
+      { id: 'def-08', index: '08', videoSrc: '/media/positions/defenders/def-08.mp4', posterSrc: '/media/positions/defenders/def-08.jpg', duration: '00:19', title: { ar: 'مرجعية قلب الدفاع #08', en: 'Center-Back Reference #08' } },
+      { id: 'def-09', index: '09', videoSrc: '/media/positions/defenders/def-09.mp4', posterSrc: '/media/positions/defenders/def-09.jpg', duration: '00:12', title: { ar: 'مرجعية قلب الدفاع #09', en: 'Center-Back Reference #09' } },
+      { id: 'def-10', index: '10', videoSrc: '/media/positions/defenders/def-10.mp4', posterSrc: '/media/positions/defenders/def-10.jpg', duration: '00:11', title: { ar: 'مرجعية قلب الدفاع #10', en: 'Center-Back Reference #10' } },
+      { id: 'def-11', index: '11', videoSrc: '/media/positions/defenders/def-11.mp4', posterSrc: '/media/positions/defenders/def-11.jpg', duration: '00:23', title: { ar: 'مرجعية قلب الدفاع #11', en: 'Center-Back Reference #11' } },
+      { id: 'def-12', index: '12', videoSrc: '/media/positions/defenders/def-12.mp4', posterSrc: '/media/positions/defenders/def-12.jpg', duration: '00:17', title: { ar: 'تصحيح التمركز الدفاعي', en: 'Incorrect Action — Positional Fix' }, conceptTag: 'Incorrect Action' },
+    ],
+  },
+  {
+    slug: 'fullbacks',
+    index: '02',
+    code: 'FB · FULL-BACKS',
+    title: { ar: 'مرجعيات الأظهرة (الباكات)', en: 'Full-Backs References' },
+    subtitle: { ar: 'الباكات · 15 حالة فيديو تعليمية', en: 'Full-Backs · 15 Annotated Video Cases' },
+    description: {
+      ar: 'مجموعة حالات مرجعية توضّح ما يُطلب من الظهيرين دفاعياً وهجومياً: وضعية الجسد الصحيحة والخاطئة، التوقيت المثالي مقابل التحرك المتأخر، حماية القائم البعيد وإغلاق المساحة خلف الخط.',
+      en: 'Curated positional clips detailing full-back execution: correct vs. incorrect body orientation, timely vs. delayed movement triggers, wide 1v1 mechanics, and far-post protection.',
+    },
+    accent: '#00E5A0',
+    coverPoster: '/media/positions/fullbacks/fb-09.jpg',
+    clips: [
+      { id: 'fb-01', index: '01', videoSrc: '/media/positions/fullbacks/fb-01.mp4', posterSrc: '/media/positions/fullbacks/fb-01.jpg', duration: '00:06', title: { ar: 'مرجعية الظهير #01', en: 'Full-Back Reference #01' } },
+      { id: 'fb-02', index: '02', videoSrc: '/media/positions/fullbacks/fb-02.mp4', posterSrc: '/media/positions/fullbacks/fb-02.jpg', duration: '00:09', title: { ar: 'مرجعية الظهير #02', en: 'Full-Back Reference #02' } },
+      { id: 'fb-03', index: '03', videoSrc: '/media/positions/fullbacks/fb-03.mp4', posterSrc: '/media/positions/fullbacks/fb-03.jpg', duration: '00:07', title: { ar: 'وضعية الجسد الصحيحة للظهير', en: 'Correct Body Position' }, conceptTag: 'Correct Body Position' },
+      { id: 'fb-04', index: '04', videoSrc: '/media/positions/fullbacks/fb-04.mp4', posterSrc: '/media/positions/fullbacks/fb-04.jpg', duration: '00:12', title: { ar: 'مرجعية الظهير #04', en: 'Full-Back Reference #04' } },
+      { id: 'fb-05', index: '05', videoSrc: '/media/positions/fullbacks/fb-05.mp4', posterSrc: '/media/positions/fullbacks/fb-05.jpg', duration: '00:11', title: { ar: 'التحرك المتأخر وتأثيره على الخط', en: 'Delayed Movement' }, conceptTag: 'Delayed Movement' },
+      { id: 'fb-06', index: '06', videoSrc: '/media/positions/fullbacks/fb-06.mp4', posterSrc: '/media/positions/fullbacks/fb-06.jpg', duration: '00:13', title: { ar: 'مرجعية الظهير #06', en: 'Full-Back Reference #06' } },
+      { id: 'fb-07', index: '07', videoSrc: '/media/positions/fullbacks/fb-07.mp4', posterSrc: '/media/positions/fullbacks/fb-07.jpg', duration: '00:12', title: { ar: 'التحرك في التوقيت المثالي', en: 'Timely Movement' }, conceptTag: 'Timely Movement' },
+      { id: 'fb-08', index: '08', videoSrc: '/media/positions/fullbacks/fb-08.mp4', posterSrc: '/media/positions/fullbacks/fb-08.jpg', duration: '00:11', title: { ar: 'مرجعية الظهير #08', en: 'Full-Back Reference #08' } },
+      { id: 'fb-09', index: '09', videoSrc: '/media/positions/fullbacks/fb-09.mp4', posterSrc: '/media/positions/fullbacks/fb-09.jpg', duration: '00:10', title: { ar: 'وضعية الجسد الصحيحة على الطرف', en: 'Correct Body Position — Wide 1v1' }, conceptTag: 'Correct Body Position' },
+      { id: 'fb-10', index: '10', videoSrc: '/media/positions/fullbacks/fb-10.mp4', posterSrc: '/media/positions/fullbacks/fb-10.jpg', duration: '00:13', title: { ar: 'وضعية جسد خاطئة تكشف المساحة', en: 'Incorrect Body Position' }, conceptTag: 'Incorrect Body Position' },
+      { id: 'fb-11', index: '11', videoSrc: '/media/positions/fullbacks/fb-11.mp4', posterSrc: '/media/positions/fullbacks/fb-11.jpg', duration: '00:12', title: { ar: 'مرجعية الظهير #11', en: 'Full-Back Reference #11' } },
+      { id: 'fb-12', index: '12', videoSrc: '/media/positions/fullbacks/fb-12.mp4', posterSrc: '/media/positions/fullbacks/fb-12.jpg', duration: '00:19', title: { ar: 'القرار الصحيح في التغطية', en: 'Correct Action — Wide Cover' }, conceptTag: 'Correct Action' },
+      { id: 'fb-13', index: '13', videoSrc: '/media/positions/fullbacks/fb-13.mp4', posterSrc: '/media/positions/fullbacks/fb-13.jpg', duration: '00:21', title: { ar: 'مرجعية الظهير #13', en: 'Full-Back Reference #13' } },
+      { id: 'fb-14', index: '14', videoSrc: '/media/positions/fullbacks/fb-14.mp4', posterSrc: '/media/positions/fullbacks/fb-14.jpg', duration: '00:09', title: { ar: 'وضعية الجسد الصحيحة داخل المنطقة', en: 'Correct Body Position — Box' }, conceptTag: 'Correct Body Position' },
+      { id: 'fb-15', index: '15', videoSrc: '/media/positions/fullbacks/fb-15.mp4', posterSrc: '/media/positions/fullbacks/fb-15.jpg', duration: '00:26', title: { ar: 'وضعية الجسد في المواجهة الفردية', en: 'Correct Body Position — 1v1 Duel' }, conceptTag: 'Correct Body Position' },
+    ],
+  },
+  {
+    slug: 'midfielders',
+    index: '03',
+    code: 'MF · MIDFIELDERS',
+    title: { ar: 'مرجعيات خط الوسط', en: 'Midfielders References' },
+    subtitle: { ar: 'خط النص · 27 حالة فيديو تعليمية', en: 'Midfielders · 27 Annotated Video Cases' },
+    description: {
+      ar: 'أوسع مكتبة مرجعية لدور لاعبي خط الوسط: التضييق والضغط، التمركز بين الخطوط، إغلاق زوايا التمرير وظل التغطية، تغطية مساحة المدافع، وتوجيه الجسد قبل الاستلام.',
+      en: 'Comprehensive midfield reference archive covering narrowing & pressing, cover-shadow zones, body orientation before reception, good positioning, and covering vacated defender space.',
+    },
+    accent: '#D7FF3F',
+    coverPoster: '/media/positions/midfielders/mid-11.jpg',
+    clips: [
+      { id: 'mid-01', index: '01', videoSrc: '/media/positions/midfielders/mid-01.mp4', posterSrc: '/media/positions/midfielders/mid-01.jpg', duration: '00:07', title: { ar: 'مرجعية خط الوسط #01', en: 'Midfielder Reference #01' } },
+      { id: 'mid-02', index: '02', videoSrc: '/media/positions/midfielders/mid-02.mp4', posterSrc: '/media/positions/midfielders/mid-02.jpg', duration: '00:10', title: { ar: 'مرجعية خط الوسط #02', en: 'Midfielder Reference #02' } },
+      { id: 'mid-03', index: '03', videoSrc: '/media/positions/midfielders/mid-03.mp4', posterSrc: '/media/positions/midfielders/mid-03.jpg', duration: '00:11', title: { ar: 'مرجعية خط الوسط #03', en: 'Midfielder Reference #03' } },
+      { id: 'mid-04', index: '04', videoSrc: '/media/positions/midfielders/mid-04.mp4', posterSrc: '/media/positions/midfielders/mid-04.jpg', duration: '00:11', title: { ar: 'وضعية الجسد الخاطئة في الوسط', en: 'Incorrect Body Position' }, conceptTag: 'Incorrect Body Position' },
+      { id: 'mid-05', index: '05', videoSrc: '/media/positions/midfielders/mid-05.mp4', posterSrc: '/media/positions/midfielders/mid-05.jpg', duration: '00:15', title: { ar: 'إغلاق المساحة المركزية', en: 'Central Zone Screening' } },
+      { id: 'mid-06', index: '06', videoSrc: '/media/positions/midfielders/mid-06.mp4', posterSrc: '/media/positions/midfielders/mid-06.jpg', duration: '00:08', title: { ar: 'مرجعية خط الوسط #06', en: 'Midfielder Reference #06' } },
+      { id: 'mid-07', index: '07', videoSrc: '/media/positions/midfielders/mid-07.mp4', posterSrc: '/media/positions/midfielders/mid-07.jpg', duration: '00:22', title: { ar: 'مرجعية خط الوسط #07', en: 'Midfielder Reference #07' } },
+      { id: 'mid-08', index: '08', videoSrc: '/media/positions/midfielders/mid-08.mp4', posterSrc: '/media/positions/midfielders/mid-08.jpg', duration: '00:13', title: { ar: 'مرجعية خط الوسط #08', en: 'Midfielder Reference #08' } },
+      { id: 'mid-09', index: '09', videoSrc: '/media/positions/midfielders/mid-09.mp4', posterSrc: '/media/positions/midfielders/mid-09.jpg', duration: '00:16', title: { ar: 'مرجعية خط الوسط #09', en: 'Midfielder Reference #09' } },
+      { id: 'mid-10', index: '10', videoSrc: '/media/positions/midfielders/mid-10.mp4', posterSrc: '/media/positions/midfielders/mid-10.jpg', duration: '00:08', title: { ar: 'مرجعية خط الوسط #10', en: 'Midfielder Reference #10' } },
+      { id: 'mid-11', index: '11', videoSrc: '/media/positions/midfielders/mid-11.mp4', posterSrc: '/media/positions/midfielders/mid-11.jpg', duration: '00:21', title: { ar: 'التضييق والضغط الجماعي', en: 'Narrowing & Pressing' }, conceptTag: 'Narrowing & Pressing' },
+      { id: 'mid-12', index: '12', videoSrc: '/media/positions/midfielders/mid-12.mp4', posterSrc: '/media/positions/midfielders/mid-12.jpg', duration: '00:11', title: { ar: 'تنسيق تحركات ثلاثي الوسط', en: 'Midfield Trio Compactness' } },
+      { id: 'mid-13', index: '13', videoSrc: '/media/positions/midfielders/mid-13.mp4', posterSrc: '/media/positions/midfielders/mid-13.jpg', duration: '00:14', title: { ar: 'تغطية المساحة المركزية بين الخطوط', en: 'Inter-Line Space Control' } },
+      { id: 'mid-14', index: '14', videoSrc: '/media/positions/midfielders/mid-14.mp4', posterSrc: '/media/positions/midfielders/mid-14.jpg', duration: '00:27', title: { ar: 'مرجعية خط الوسط #14', en: 'Midfielder Reference #14' } },
+      { id: 'mid-15', index: '15', videoSrc: '/media/positions/midfielders/mid-15.mp4', posterSrc: '/media/positions/midfielders/mid-15.jpg', duration: '00:12', title: { ar: 'مرجعية خط الوسط #15', en: 'Midfielder Reference #15' } },
+      { id: 'mid-16', index: '16', videoSrc: '/media/positions/midfielders/mid-16.mp4', posterSrc: '/media/positions/midfielders/mid-16.jpg', duration: '00:13', title: { ar: 'التمركز الجيد للارتكاز', en: 'Good Positioning' }, conceptTag: 'Good Positioning' },
+      { id: 'mid-17', index: '17', videoSrc: '/media/positions/midfielders/mid-17.mp4', posterSrc: '/media/positions/midfielders/mid-17.jpg', duration: '00:13', title: { ar: 'مرجعية خط الوسط #17', en: 'Midfielder Reference #17' } },
+      { id: 'mid-18', index: '18', videoSrc: '/media/positions/midfielders/mid-18.mp4', posterSrc: '/media/positions/midfielders/mid-18.jpg', duration: '00:08', title: { ar: 'مرجعية خط الوسط #18', en: 'Midfielder Reference #18' } },
+      { id: 'mid-19', index: '19', videoSrc: '/media/positions/midfielders/mid-19.mp4', posterSrc: '/media/positions/midfielders/mid-19.jpg', duration: '00:24', title: { ar: 'مرجعية خط الوسط #19', en: 'Midfielder Reference #19' } },
+      { id: 'mid-20', index: '20', videoSrc: '/media/positions/midfielders/mid-20.mp4', posterSrc: '/media/positions/midfielders/mid-20.jpg', duration: '00:10', title: { ar: 'مرجعية خط الوسط #20', en: 'Midfielder Reference #20' } },
+      { id: 'mid-21', index: '21', videoSrc: '/media/positions/midfielders/mid-21.mp4', posterSrc: '/media/positions/midfielders/mid-21.jpg', duration: '00:14', title: { ar: 'تغطية مساحة المدافع', en: "Covering the Defender's Space" }, conceptTag: "Covering the Defender's Space" },
+      { id: 'mid-22', index: '22', videoSrc: '/media/positions/midfielders/mid-22.mp4', posterSrc: '/media/positions/midfielders/mid-22.jpg', duration: '00:08', title: { ar: 'مرجعية خط الوسط #22', en: 'Midfielder Reference #22' } },
+      { id: 'mid-23', index: '23', videoSrc: '/media/positions/midfielders/mid-23.mp4', posterSrc: '/media/positions/midfielders/mid-23.jpg', duration: '00:13', title: { ar: 'مرجعية خط الوسط #23', en: 'Midfielder Reference #23' } },
+      { id: 'mid-24', index: '24', videoSrc: '/media/positions/midfielders/mid-24.mp4', posterSrc: '/media/positions/midfielders/mid-24.jpg', duration: '00:08', title: { ar: 'مرجعية خط الوسط #24', en: 'Midfielder Reference #24' } },
+      { id: 'mid-25', index: '25', videoSrc: '/media/positions/midfielders/mid-25.mp4', posterSrc: '/media/positions/midfielders/mid-25.jpg', duration: '00:10', title: { ar: 'مرجعية خط الوسط #25', en: 'Midfielder Reference #25' } },
+      { id: 'mid-26', index: '26', videoSrc: '/media/positions/midfielders/mid-26.mp4', posterSrc: '/media/positions/midfielders/mid-26.jpg', duration: '00:08', title: { ar: 'مرجعية خط الوسط #26', en: 'Midfielder Reference #26' } },
+      { id: 'mid-27', index: '27', videoSrc: '/media/positions/midfielders/mid-27.mp4', posterSrc: '/media/positions/midfielders/mid-27.jpg', duration: '00:17', title: { ar: 'مرجعية خط الوسط #27', en: 'Midfielder Reference #27' } },
+    ],
+  },
+];
+
+/* ==========================================================================
+   AREAS OF SPECIALIZATION — 14 FOOTBALL PERFORMANCE ANALYSIS DISCIPLINES
+   ========================================================================== */
+export const SPECIALIZATIONS: SpecializationItem[] = [
+  {
+    id: 'tactical-analysis',
+    title: 'Tactical Analysis',
+    description:
+      'Decoding collective game models, spatial hierarchies, and in-game tactical adjustments across all four phases of play.',
+    icon: 'tactical',
+  },
+  {
+    id: 'match-analysis',
+    title: 'Match Analysis',
+    description:
+      'Delivering end-to-end fixture dossiers that connect decisive match moments, video evidence, and actionable coaching takeaways.',
+    icon: 'match',
+  },
+  {
+    id: 'performance-analysis',
+    title: 'Performance Analysis',
+    description:
+      'Benchmarking team and individual execution against tactical KPIs to surface recurring efficiency gaps and competitive edges.',
+    icon: 'performance',
+  },
+  {
+    id: 'video-analysis',
+    title: 'Video Analysis',
+    description:
+      'Curating frame-accurate clip sequences and telestrated match cutups built for rapid coach briefings and player feedback.',
+    icon: 'video',
+  },
+  {
+    id: 'opposition-analysis',
+    title: 'Opposition Analysis',
+    description:
+      'Mapping upcoming opponents’ preferred progression lanes, pressing traps, and structural weak points prior to matchday.',
+    icon: 'opposition',
+  },
+  {
+    id: 'player-analysis',
+    title: 'Player Analysis',
+    description:
+      'Evaluating role-specific habits including pre-reception scanning, body orientation, decision speed, and off-ball movement.',
+    icon: 'player',
+  },
+  {
+    id: 'build-up-analysis',
+    title: 'Build-up Analysis',
+    description:
+      'Examining first-phase progression shapes, goalkeeper distribution, pivot drop-ins, and reliable solutions to bypass pressure.',
+    icon: 'buildup',
+  },
+  {
+    id: 'pressing-analysis',
+    title: 'Pressing Analysis',
+    description:
+      'Assessing high-press triggers, cover shadows, ball-side shifts, and vertical compactness when contesting possession high up.',
+    icon: 'pressing',
+  },
+  {
+    id: 'defensive-organization',
+    title: 'Defensive Organization',
+    description:
+      'Auditing mid- and low-block spacing, inter-line distances, half-space protection, and box-defending coordination.',
+    icon: 'defense',
+  },
+  {
+    id: 'transition-analysis',
+    title: 'Transition Analysis',
+    description:
+      'Tracking immediate counter-pressing reactions and vertical attacking outlets during the critical seconds after turnovers.',
+    icon: 'transition',
+  },
+  {
+    id: 'set-piece-analysis',
+    title: 'Set-Piece Analysis',
+    description:
+      'Studying corner, free-kick, and throw-in routines across marking schemes, blocking runs, and second-phase recovery.',
+    icon: 'setpiece',
+  },
+  {
+    id: 'football-data-analysis',
+    title: 'Football Data Analysis',
+    description:
+      'Transforming match event streams, pass networks, and spatial heatmaps into clean visual evidence that validates the eye test.',
+    icon: 'data',
+  },
+  {
+    id: 'individual-player-tagging',
+    title: 'Individual Player Tagging',
+    description:
+      'Coding granular player-level actions—touches, progressive passes, duels, and pressures—through dedicated tagging workflows.',
+    icon: 'tagging',
+  },
+  {
+    id: 'team-tactical-structure',
+    title: 'Team Tactical Structure',
+    description:
+      'Analyzing rest-defence formations, positional rotations, numerical overloads, and morphing shapes between possession states.',
+    icon: 'structure',
+  },
 ];
