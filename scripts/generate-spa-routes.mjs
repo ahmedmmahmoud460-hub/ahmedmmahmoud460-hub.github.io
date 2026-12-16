@@ -24,6 +24,8 @@ const routes = [
   { path: 'tactical-analysis/ahly-vs-pyramids', title: 'Al Ahly vs Pyramids (Voiced Tactical Analysis) — Ahmed Mahmoud | Football Analyst', desc: 'Voiced tactical match breakdown by Ahmed Mahmoud (Sahib Aldaftar | The Analyst).' },
   { path: 'tactical-analysis/barcelona-vs-galatasaray', title: 'Barcelona vs Galatasaray (Voiced Tactical Analysis) — Ahmed Mahmoud | Football Analyst', desc: 'Voiced tactical video breakdown by Ahmed Mahmoud (Sahib Aldaftar | The Analyst).' },
   { path: 'tactical-analysis/real-madrid-vs-roma', title: 'Real Madrid vs Roma (Tactical Reel) — Ahmed Mahmoud | Football Analyst', desc: 'Vertical 9:16 voiced tactical breakdown by Ahmed Mahmoud (Sahib Aldaftar | The Analyst).' },
+  { path: 'tactical-analysis/sami-komsan-al-ahly', title: 'Sami Komsan at Al Ahly (Voiced Tactical Analysis) — Ahmed Mahmoud | Football Analyst', desc: 'Tactical breakdown of what Sami Komsan changed at Al Ahly across 4 matches by Ahmed Mahmoud (Sahib Aldaftar).' },
+  { path: 'tactical-analysis/brighton-build-up', title: 'Brighton Build-Up Play (Voiced Tactical Analysis) — Ahmed Mahmoud | Football Analyst', desc: 'Voiced tactical breakdown of Brighton build-up play against Chelsea by Ahmed Mahmoud (Sahib Aldaftar).' },
   // Data Reports
   { path: 'data-reports/chelsea-brighton-data', title: 'Chelsea vs Brighton (Data Report · 17p) — Ahmed Mahmoud | Football Analyst', desc: '279-event Sahib Aldaftar Data Report with pass networks, heatmaps, 3D towers, and full PDF.' },
   { path: 'data-reports/real-madrid-leipzig-data', title: 'Real Madrid vs Leipzig (iQStats Data Report · 15p) — Ahmed Mahmoud | Football Analyst', desc: 'Full 15-page iQStats UCL match data report with 419 passes, heatmaps, and interactive tables.' },

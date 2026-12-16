@@ -57,8 +57,9 @@ export const AtelierHomePage: React.FC<AtelierHomePageProps> = ({ onZoomPlate })
     'ريال مدريد 4–1 لايبزيج · UCL',
     'تشيلسي 4–3 برايتون · Premier League',
     'الألمنيوم 3–2 سوهاج · دوري ممتاز ب',
+    'تحليل سامي قمصان مع الأهلي (4 مباريات)',
+    'تحليل خروج برايتون بالكرة · صوت صاحب الدفتر',
     'تحليل باريس × برشلونة · صوت صاحب الدفتر',
-    'تحليل بيراميدز × الأهلي · 10:36',
     'مرجعيات المراكز · 54 حالة فيديو',
     'iQStats + برنامج صاحب الدفتر',
   ];
@@ -86,7 +87,7 @@ export const AtelierHomePage: React.FC<AtelierHomePageProps> = ({ onZoomPlate })
       ar: 'التحليلات التكتيكية',
       en: 'TACTICAL ANALYSIS',
       bg: '/media/tactical/psg-vs-barcelona.jpg',
-      count: { ar: '5 تحليلات فيديو بصوت المحلل', en: '5 Voiced Video Breakdowns' },
+      count: { ar: '7 تحليلات فيديو بصوت المحلل', en: '7 Voiced Video Breakdowns' },
       desc: {
         ar: 'قاعة عرض سينمائية لتحليلاتي التكتيكية بصوتي الحقيقي مع الفيديو والرسومات التوضيحية.',
         en: 'Private screening room for original voiced tactical breakdowns across European and Egyptian fixtures.',
@@ -153,8 +154,8 @@ export const AtelierHomePage: React.FC<AtelierHomePageProps> = ({ onZoomPlate })
               </span>
               <span>
                 {lang === 'ar'
-                  ? '6 تقارير مدرب · 99 فيديو حقيقي · 4 تقارير بيانات · 15 تقريراً فردياً'
-                  : '6 Coach Reports · 99 Real Videos · 4 Data PDFs · 15 Player Reports'}
+                  ? '6 تقارير مدرب · 101 فيديو حقيقي · 4 تقارير بيانات · 15 تقريراً فردياً'
+                  : '6 Coach Reports · 101 Real Videos · 4 Data PDFs · 15 Player Reports'}
               </span>
             </div>
           </div>

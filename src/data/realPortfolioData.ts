@@ -1099,7 +1099,7 @@ export const COACH_REPORTS: CoachReport[] = [
 ];
 
 /* ==========================================================================
-   SECTION 2: التحليلات التكتيكية — TACTICAL ANALYSIS (5 REAL VOICED VIDEOS)
+   SECTION 2: التحليلات التكتيكية — TACTICAL ANALYSIS (7 REAL VOICED VIDEOS)
    ========================================================================== */
 export const TACTICAL_ANALYSES: TacticalVideoAnalysis[] = [
   {
@@ -1156,6 +1156,34 @@ export const TACTICAL_ANALYSES: TacticalVideoAnalysis[] = [
     duration: '01:45',
     aspect: 'vertical',
     formatNote: { ar: 'تحليل تكتيكي طولي بصوت صاحب الدفتر · 9:16 Reel', en: 'Vertical Voiced Tactical Reel · 9:16 Portrait' },
+  },
+  {
+    slug: 'sami-komsan-al-ahly',
+    index: '06',
+    title: {
+      ar: 'إيه اللي غيّره سامي قمصان مع الأهلي خلال الـ4 مباريات؟',
+      en: 'What Did Sami Komsan Change at Al Ahly Across 4 Matches?',
+    },
+    matchLabel: { ar: 'سامي قمصان × الأهلي (4 مباريات)', en: 'Sami Komsan · Al Ahly (4 Matches)' },
+    videoSrc: '/media/tactical/sami-komsan-al-ahly.mp4',
+    posterSrc: '/media/tactical/sami-komsan-al-ahly.jpg',
+    duration: '01:47',
+    aspect: 'landscape',
+    formatNote: { ar: 'تحليل تكتيكي بصوت صاحب الدفتر · 16:9 HD', en: 'Voiced Tactical Analysis by Sahib Aldaftar · 16:9 HD' },
+  },
+  {
+    slug: 'brighton-build-up',
+    index: '07',
+    title: {
+      ar: 'تحليل خروج برايتون بالكرة',
+      en: 'Brighton Build-Up Play — Breaking the Press',
+    },
+    matchLabel: { ar: 'خروج برايتون بالكرة (برايتون × تشيلسي)', en: 'Brighton Build-Up (vs Chelsea)' },
+    videoSrc: '/media/tactical/brighton-build-up.mp4',
+    posterSrc: '/media/tactical/brighton-build-up.jpg',
+    duration: '01:47',
+    aspect: 'landscape',
+    formatNote: { ar: 'تحليل تكتيكي بصوت صاحب الدفتر · 16:9 HD', en: 'Voiced Tactical Analysis by Sahib Aldaftar · 16:9 HD' },
   },
 ];
 
