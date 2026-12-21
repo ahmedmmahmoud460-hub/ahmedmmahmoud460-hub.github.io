@@ -52,6 +52,7 @@ export const AtelierHomePage: React.FC<AtelierHomePageProps> = ({ onZoomPlate })
   const ArrowIcon = isRtl ? ArrowUpLeft : ArrowUpRight;
 
   const marqueeItems = [
+    'باريس 4–2 مانشستر سيتي · UCL',
     'الأهلي 2–1 الزمالك · نهائي دوري الأبطال',
     'ليفربول 0–3 مانشستر سيتي · Premier League',
     'ريال مدريد 4–1 لايبزيج · UCL',
@@ -59,7 +60,6 @@ export const AtelierHomePage: React.FC<AtelierHomePageProps> = ({ onZoomPlate })
     'الألمنيوم 3–2 سوهاج · دوري ممتاز ب',
     'تحليل سامي قمصان مع الأهلي (4 مباريات)',
     'تحليل خروج برايتون بالكرة · صوت صاحب الدفتر',
-    'تحليل باريس × برشلونة · صوت صاحب الدفتر',
     'مرجعيات المراكز · 54 حالة فيديو',
     'iQStats + برنامج صاحب الدفتر',
   ];
@@ -72,7 +72,7 @@ export const AtelierHomePage: React.FC<AtelierHomePageProps> = ({ onZoomPlate })
       ar: 'تقارير المدرب',
       en: 'COACH REPORTS',
       bg: '/media/coach/ahly-zamalek/videos/media-5-1.jpg',
-      count: { ar: '6 تقارير كاملة · 40 مقطع فيديو', en: '6 Full Reports · 40 Match Clips' },
+      count: { ar: '7 تقارير كاملة · 45 مقطع فيديو', en: '7 Full Reports · 45 Match Clips' },
       desc: {
         ar: 'ملفات مباريات احترافية موجّهة للجهاز الفني تجمع بين مشاهد الفيديو والحالات التكتيكية وبيانات iQStats.',
         en: 'Match dossiers engineered for coaching staff combining real match video clips, tactical phases, and iQStats data.',
@@ -102,7 +102,7 @@ export const AtelierHomePage: React.FC<AtelierHomePageProps> = ({ onZoomPlate })
       ar: 'تقارير البيانات',
       en: 'DATA REPORTS',
       bg: '/media/chelsea-brighton/towers-pressure.png',
-      count: { ar: '4 تقارير إحصائية · 64 صفحة PDF', en: '4 Data Reports · 64 PDF Pages' },
+      count: { ar: '5 تقارير إحصائية · 85 صفحة PDF', en: '5 Data Reports · 85 PDF Pages' },
       desc: {
         ar: 'بيانات خالصة مستخرجة من iQStats وبرنامج صاحب الدفتر والتاج الفردي بدون حشو نظري.',
         en: 'Pure match telemetry extracted from iQStats, Sahib Aldaftar engine, and individual event tagging.',
@@ -117,7 +117,7 @@ export const AtelierHomePage: React.FC<AtelierHomePageProps> = ({ onZoomPlate })
       ar: 'تحليل اللاعبين',
       en: 'PLAYER ANALYSIS',
       bg: '/media/coach/real-madrid-leipzig/images/image4.jpeg',
-      count: { ar: '15 تقريراً فردياً PDF · 5 لاعبين/مباراة', en: '15 Player Report PDFs · 5 / Match' },
+      count: { ar: '20 تقريراً فردياً PDF · 5 لاعبين/مباراة', en: '20 Player Report PDFs · 5 / Match' },
       desc: {
         ar: 'معرض فردي لاختيار خمسة لاعبين من كل مباراة مع بياناتهم الموثقة ومؤشر xG المخصص لكل لاعب.',
         en: 'Collector-style individual player showcase featuring 5 selected players per match with verified metrics & xG slots.',
@@ -154,8 +154,8 @@ export const AtelierHomePage: React.FC<AtelierHomePageProps> = ({ onZoomPlate })
               </span>
               <span>
                 {lang === 'ar'
-                  ? '6 تقارير مدرب · 101 فيديو حقيقي · 4 تقارير بيانات · 15 تقريراً فردياً'
-                  : '6 Coach Reports · 101 Real Videos · 4 Data PDFs · 15 Player Reports'}
+                  ? '7 تقارير مدرب · 106 فيديو حقيقي · 5 تقارير بيانات · 20 تقريراً فردياً'
+                  : '7 Coach Reports · 106 Real Videos · 5 Data PDFs · 20 Player Reports'}
               </span>
             </div>
           </div>
@@ -777,12 +777,12 @@ export const AtelierHomePage: React.FC<AtelierHomePageProps> = ({ onZoomPlate })
           >
             <span>
               {lang === 'ar'
-                ? 'تم دمج التقارير الفردية الكاملة (خريطة اللمسات + خريطة التمرير + خريطة الضغط + الـ PDF الأصلي) لجميع اللاعبين الخمسة عشر من برنامج صاحب الدفتر.'
-                : 'Complete Sahib Aldaftar Individual Player Reports (Touch Grid, Pass Map, Pressure Heatmap & Original PDF) are live for all 15 featured players.'}
+                ? 'تم دمج التقارير الفردية الكاملة (خريطة اللمسات + خريطة التمرير + خريطة الضغط + الـ PDF الأصلي) لجميع اللاعبين العشرين من برنامج صاحب الدفتر.'
+                : 'Complete Sahib Aldaftar Individual Player Reports (Touch Grid, Pass Map, Pressure Heatmap & Original PDF) are live for all 20 featured players.'}
             </span>
             <span className="mono" style={{ color: '#DFB256', fontSize: '0.72rem' }}>
               <Film size={12} style={{ display: 'inline', marginInlineEnd: 6 }} />
-              15 INDIVIDUAL REPORTS LIVE
+              20 INDIVIDUAL REPORTS LIVE
             </span>
           </div>
         </div>

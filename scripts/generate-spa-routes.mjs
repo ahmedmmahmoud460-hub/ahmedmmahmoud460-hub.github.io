@@ -18,6 +18,7 @@ const routes = [
   { path: 'coach-reports/chelsea-vs-brighton', title: 'Chelsea 4–3 Brighton (Coach Report) — Ahmed Mahmoud | Football Analyst', desc: 'Premier League Tactical Match Report (3-4-2-1) with 6 phase videos and 3D spatial towers.' },
   { path: 'coach-reports/aluminium-vs-sohag', title: 'Aluminium FC 3–2 Sohag FC (Coach Report) — Ahmed Mahmoud | Football Analyst', desc: 'Match Performance Analysis with 8 embedded tactical video cases and iQStats networks.' },
   { path: 'coach-reports/liverpool-vs-man-city', title: 'Liverpool 0–3 Manchester City (Coach Report) — Ahmed Mahmoud | Football Analyst', desc: 'Premier League Tactical Match Report (4-2-3-1) with 5 phase videos and verified iQStats data.' },
+  { path: 'coach-reports/psg-vs-man-city', title: 'PSG 4–2 Manchester City (Coach Report) — Ahmed Mahmoud | Football Analyst', desc: 'UEFA Champions League Tactical Match Report (4-3-3) with 5 phase videos and verified iQStats telemetry.' },
   // Tactical Analysis (Voiced)
   { path: 'tactical-analysis/psg-vs-barcelona', title: 'PSG vs Barcelona (Voiced Tactical Analysis) — Ahmed Mahmoud | Football Analyst', desc: 'Original voiced tactical video analysis by Ahmed Mahmoud (Sahib Aldaftar | The Analyst).' },
   { path: 'tactical-analysis/pyramids-vs-ahly', title: 'Pyramids vs Al Ahly (Extended Tactical Analysis) — Ahmed Mahmoud | Football Analyst', desc: 'Extended 10:36 voiced tactical breakdown by Ahmed Mahmoud (Sahib Aldaftar | The Analyst).' },
@@ -31,6 +32,7 @@ const routes = [
   { path: 'data-reports/real-madrid-leipzig-data', title: 'Real Madrid vs Leipzig (iQStats Data Report · 15p) — Ahmed Mahmoud | Football Analyst', desc: 'Full 15-page iQStats UCL match data report with 419 passes, heatmaps, and interactive tables.' },
   { path: 'data-reports/aluminium-sohag-data', title: 'Aluminium vs Sohag (iQStats Data Report · 15p) — Ahmed Mahmoud | Football Analyst', desc: 'Full 15-page iQStats match data report with player telemetry and full PDF viewer.' },
   { path: 'data-reports/liverpool-man-city-data', title: 'Liverpool vs Man City (Data Report · 17p) — Ahmed Mahmoud | Football Analyst', desc: '587-event Sahib Aldaftar Data Report with pressure heatmaps, pass networks, 3D towers, and full PDF.' },
+  { path: 'data-reports/psg-man-city-data', title: 'PSG vs Man City (Data Report · 21p) — Ahmed Mahmoud | Football Analyst', desc: '739-event Sahib Aldaftar Bilingual Data Report with xG race, pressing traps, transitions funnel, 3D towers, and full PDF.' },
   // Player Analysis
   { path: 'player-analysis/arda-guler-real-madrid-leipzig', title: 'Arda Güler — Player Analysis | Ahmed Mahmoud', desc: 'Individual match data card (Real Madrid 4–1 RB Leipzig) by Ahmed Mahmoud — Sahib Aldaftar.' },
   { path: 'player-analysis/federico-valverde-real-madrid-leipzig', title: 'Federico Valverde — Player Analysis | Ahmed Mahmoud', desc: 'Individual match data card (Real Madrid 4–1 RB Leipzig) by Ahmed Mahmoud — Sahib Aldaftar.' },
@@ -47,6 +49,11 @@ const routes = [
   { path: 'player-analysis/gravenberch-liverpool-man-city', title: 'Ryan Gravenberch — Player Analysis | Ahmed Mahmoud', desc: 'Individual match data card (Liverpool 0–3 Manchester City) by Ahmed Mahmoud — Sahib Aldaftar.' },
   { path: 'player-analysis/mac-allister-liverpool-man-city', title: 'Alexis Mac Allister — Player Analysis | Ahmed Mahmoud', desc: 'Individual match data card (Liverpool 0–3 Manchester City) by Ahmed Mahmoud — Sahib Aldaftar.' },
   { path: 'player-analysis/wirtz-liverpool-man-city', title: 'Florian Wirtz — Player Analysis | Ahmed Mahmoud', desc: 'Individual match data card (Liverpool 0–3 Manchester City) by Ahmed Mahmoud — Sahib Aldaftar.' },
+  { path: 'player-analysis/vitinha-psg-man-city', title: 'Vitinha — Player Analysis | Ahmed Mahmoud', desc: 'Individual match data card with xG/xT & 6-Axis Radar (PSG 4–2 Manchester City) by Ahmed Mahmoud — Sahib Aldaftar.' },
+  { path: 'player-analysis/hakimi-psg-man-city', title: 'Achraf Hakimi — Player Analysis | Ahmed Mahmoud', desc: 'Individual match data card with xG/xT & 6-Axis Radar (PSG 4–2 Manchester City) by Ahmed Mahmoud — Sahib Aldaftar.' },
+  { path: 'player-analysis/nuno-mendes-psg-man-city', title: 'Nuno Mendes — Player Analysis | Ahmed Mahmoud', desc: 'Individual match data card with xG/xT & 6-Axis Radar (PSG 4–2 Manchester City) by Ahmed Mahmoud — Sahib Aldaftar.' },
+  { path: 'player-analysis/dembele-psg-man-city', title: 'Ousmane Dembélé — Player Analysis | Ahmed Mahmoud', desc: 'Individual match data card with xG/xT & 6-Axis Radar (PSG 4–2 Manchester City) by Ahmed Mahmoud — Sahib Aldaftar.' },
+  { path: 'player-analysis/safonov-psg-man-city', title: 'Matvey Safonov — Player Analysis | Ahmed Mahmoud', desc: 'Individual match data card with xG/xT & 6-Axis Radar (PSG 4–2 Manchester City) by Ahmed Mahmoud — Sahib Aldaftar.' },
   // Positional References
   { path: 'positions/defenders', title: 'Center-Backs References (12 Clips) — Ahmed Mahmoud | Football Analyst', desc: 'Annotated positional reference video archive for center-backs by Ahmed Mahmoud — Sahib Aldaftar.' },
   { path: 'positions/fullbacks', title: 'Full-Backs References (15 Clips) — Ahmed Mahmoud | Football Analyst', desc: 'Annotated positional reference video archive for full-backs by Ahmed Mahmoud — Sahib Aldaftar.' },
